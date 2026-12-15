@@ -22,7 +22,7 @@ async function loadNineData() {
         console.error('Error loading nine-translation.json:', error);
         // Fallback data if JSON fails to load
         nineCalendar = {
-            1: { label: "First Nine", titleEn: "Nine of Ice", context: "Traditional milk vodka will freeze", mongolianScript: "ᠨᠢᢉᠡ ᠶᠢᠰᠦ" },
+            1: { label: "First Nine", titleEn: "Nine of Ice", context: "Traditional milk vodka will freeze", mongolianScript: "ᠨᠢᠭᠡ ᠶᠢᠰᠦ" },
             2: { label: "Second Nine", titleEn: "Nine of Frost", context: "Even quadruple-distilled milk vodka will freeze", mongolianScript: "ᠬᠣᠶᠠᠷ ᠶᠢᠰᠦ" },
             3: { label: "Third Nine", titleEn: "Nine of Immense Cold", context: "A three-year-old cow's horns will freeze", mongolianScript: "ᠭᠤᠷᠪᠠᠨ ᠶᠢᠰᠦ" },
             4: { label: "Fourth Nine", titleEn: "Nine of Deep Winter", context: "A four-year-old cow's horns will freeze", mongolianScript: "ᠳᠥᠷᠪᠡᠨ ᠶᠢᠰᠦ" },

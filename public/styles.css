@@ -143,18 +143,19 @@ body {
 }
 
 .mongolian-script {
-  writing-mode: horizontal-tb;
-  transform: rotate(90deg);
-  transform-origin: center;
+  /* Traditional Mongolian script runs top to bottom, columns left to right */
+  writing-mode: vertical-lr;
+  text-orientation: sideways;
+  font-family: "Noto Sans Mongolian", "Mongolian Baiti", serif;
   font-size: 1.5rem;
+  line-height: 1.2;
   color: var(--gold-dark);
   opacity: 0.9;
-  letter-spacing: 0.15em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 500;
+  font-weight: 400;
   white-space: nowrap;
+  justify-self: center;
+  align-self: start;
+  margin-top: 0.25rem;
 }
 
 .nine-card:hover {
