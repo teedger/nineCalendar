@@ -1,247 +1,327 @@
 <!DOCTYPE html>
-<html lang="mn">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mongolian Nine Calendar</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Mongolian&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- Main container -->
-    <div class="page-wrapper">
-      <!-- Header -->
-      <header class="header">
-        <h1 class="site-title">MONGOLIAN<br />NINE CALENDAR</h1>
-        <button class="menu-btn" aria-label="Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </header>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Calendar · The nine nines of Mongolian winter</title>
+<meta name="claude:search" content="A scroll-driven 3D explainer of Mongolia's Nine Calendar, the folk count that splits the coldest 81 days of winter into nine periods of nine days. Snow-like particles morph into a ger, a milk vodka bottle, ox horns, hills and the spring sun as you scroll, and a day counter shows which nine it is today.">
+<meta name="description" content="Mongolia counts its coldest season in nine nines: 81 days from the winter solstice to the first thaw. See which nine it is today and what each one means.">
+<link rel="canonical" href="https://teedger.github.io/nineCalendar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nine Calendar · The nine nines of Mongolian winter">
+<meta property="og:description" content="81 days from the winter solstice to the first thaw, counted in nine nines. See which nine it is today.">
+<meta property="og:url" content="https://teedger.github.io/nineCalendar/">
+<meta property="og:image" content="https://teedger.github.io/nineCalendar/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Telmuun Sukhbaatar">
+<meta name="theme-color" content="#f7f9fc">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/tiktok-sans-wdth-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-sans-mongolian.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#what">Skip to the text</a>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-      <!-- Main content area -->
-      <main class="main-container">
-        <!-- Large decorative "9" -->
-        <div class="nine-graphic">
-          <svg viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
-            <!-- Outermost layer -->
-            <path
-              d="M 150 40
-                 C 200 40, 240 80, 240 130
-                 C 240 180, 200 220, 150 220
-                 C 100 220, 60 180, 60 130
-                 C 60 80, 100 40, 150 40
-                 M 240 130
-                 L 240 240
-                 Q 240 310, 190 360
-                 Q 155 385, 120 385"
-              fill="none"
-              stroke="url(#gradient1)"
-              stroke-width="16"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+<header class="top">
+  <a class="mark" href="#top">Nine Calendar</a>
+  <nav>
+    <a href="#what">What it is</a>
+    <a href="#nine-1">The nine</a>
+    <a href="#glance">All nine</a>
+    <a href="#today" class="nav-today">Today</a>
+  </nav>
+</header>
 
-            <!-- Middle layer -->
-            <path
-              d="M 150 55
-                 C 192 55, 225 88, 225 130
-                 C 225 172, 192 205, 150 205
-                 C 108 205, 75 172, 75 130
-                 C 75 88, 108 55, 150 55
-                 M 225 130
-                 L 225 240
-                 Q 225 305, 182 350
-                 Q 155 370, 128 370"
-              fill="none"
-              stroke="url(#gradient2)"
-              stroke-width="16"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-
-            <!-- Inner layer -->
-            <path
-              d="M 150 70
-                 C 184 70, 210 96, 210 130
-                 C 210 164, 184 190, 150 190
-                 C 116 190, 90 164, 90 130
-                 C 90 96, 116 70, 150 70
-                 M 210 130
-                 L 210 240
-                 Q 210 300, 174 340
-                 Q 155 355, 136 355"
-              fill="none"
-              stroke="url(#gradient3)"
-              stroke-width="16"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-
-            <defs>
-              <linearGradient id="gradient1" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop
-                  offset="0%"
-                  style="stop-color: #d4a574; stop-opacity: 0.7"
-                />
-                <stop
-                  offset="100%"
-                  style="stop-color: #c89866; stop-opacity: 0.7"
-                />
-              </linearGradient>
-              <linearGradient id="gradient2" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop
-                  offset="0%"
-                  style="stop-color: #d4a574; stop-opacity: 0.6"
-                />
-                <stop
-                  offset="100%"
-                  style="stop-color: #c89866; stop-opacity: 0.6"
-                />
-              </linearGradient>
-              <linearGradient id="gradient3" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop
-                  offset="0%"
-                  style="stop-color: #d4a574; stop-opacity: 0.5"
-                />
-                <stop
-                  offset="100%"
-                  style="stop-color: #c89866; stop-opacity: 0.5"
-                />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-
-        <!-- Nine periods cards -->
-        <div class="nine-cards">
-          <div class="nine-card" data-nine="1">
-            <div class="card-content">
-              <div class="nine-label" id="nine-1-label">First Nine</div>
-              <h3 class="nine-name" id="nine-1-name">Nine of Ice</h3>
-              <p class="nine-context" id="nine-1-context">Traditional milk vodka will freeze</p>
-              <div class="nine-dates" id="nine-1-dates">Dec 22 - Dec 30</div>
-            </div>
-            <div class="mongolian-script" id="nine-1-script">ᠨᠢᠭᠡ ᠶᠢᠰᠦ</div>
-          </div>
-
-          <div class="nine-card" data-nine="2">
-            <div class="card-content">
-              <div class="nine-label" id="nine-2-label">Second Nine</div>
-              <h3 class="nine-name" id="nine-2-name">Nine of Frost</h3>
-              <p class="nine-context" id="nine-2-context">Even quadruple-distilled milk vodka will freeze</p>
-              <div class="nine-dates" id="nine-2-dates">Dec 31 - Jan 8</div>
-            </div>
-            <div class="mongolian-script" id="nine-2-script">ᠬᠣᠶᠠᠷ ᠶᠢᠰᠦ</div>
-          </div>
-
-          <div class="nine-card" data-nine="3">
-            <div class="card-content">
-              <div class="nine-label" id="nine-3-label">Third Nine</div>
-              <h3 class="nine-name" id="nine-3-name">Nine of Immense Cold</h3>
-              <p class="nine-context" id="nine-3-context">A three-year-old cow's horns will freeze</p>
-              <div class="nine-dates" id="nine-3-dates">Jan 9 - Jan 17</div>
-            </div>
-            <div class="mongolian-script" id="nine-3-script">ᠭᠤᠷᠪᠠᠨ ᠶᠢᠰᠦ</div>
-          </div>
-
-          <div class="nine-card" data-nine="4">
-            <div class="card-content">
-              <div class="nine-label" id="nine-4-label">Fourth Nine</div>
-              <h3 class="nine-name" id="nine-4-name">Nine of Deep Winter</h3>
-              <p class="nine-context" id="nine-4-context">A four-year-old cow's horns will freeze</p>
-              <div class="nine-dates" id="nine-4-dates">Jan 18 - Jan 26</div>
-            </div>
-            <div class="mongolian-script" id="nine-4-script">ᠳᠥᠷᠪᠡᠨ ᠶᠢᠰᠦ</div>
-          </div>
-
-          <div class="nine-card" data-nine="5">
-            <div class="card-content">
-              <div class="nine-label" id="nine-5-label">Fifth Nine</div>
-              <h3 class="nine-name" id="nine-5-name">Nine of Thaw</h3>
-              <p class="nine-context" id="nine-5-context">Raw rice left on a plate will no longer freeze</p>
-              <div class="nine-dates" id="nine-5-dates">Jan 27 - Feb 4</div>
-            </div>
-            <div class="mongolian-script" id="nine-5-script">ᠲᠠᠪᠤᠨ ᠶᠢᠰᠦ</div>
-          </div>
-
-          <div class="nine-card" data-nine="6">
-            <div class="card-content">
-              <div class="nine-label" id="nine-6-label">Sixth Nine</div>
-              <h3 class="nine-name" id="nine-6-name">Nine of Defrost</h3>
-              <p class="nine-context" id="nine-6-context">The roads will emerge from under the snow</p>
-              <div class="nine-dates" id="nine-6-dates">Feb 5 - Feb 13</div>
-            </div>
-            <div class="mongolian-script" id="nine-6-script">ᠵᠢᠷᠭᠤᠭᠠᠨ ᠶᠢᠰᠦ</div>
-          </div>
-
-          <div class="nine-card" data-nine="7">
-            <div class="card-content">
-              <div class="nine-label" id="nine-7-label">Seventh Nine</div>
-              <h3 class="nine-name" id="nine-7-name">Nine of Melting</h3>
-              <p class="nine-context" id="nine-7-context">Hilltop snow will melt</p>
-              <div class="nine-dates" id="nine-7-dates">Feb 14 - Feb 22</div>
-            </div>
-            <div class="mongolian-script" id="nine-7-script">ᠳᠣᠯᠤᠭᠠᠨ ᠶᠢᠰᠦ</div>
-          </div>
-
-          <div class="nine-card" data-nine="8">
-            <div class="card-content">
-              <div class="nine-label" id="nine-8-label">Eighth Nine</div>
-              <h3 class="nine-name" id="nine-8-name">Nine of Mud</h3>
-              <p class="nine-context" id="nine-8-context">Footsteps will make squelching sounds in the mud</p>
-              <div class="nine-dates" id="nine-8-dates">Feb 23 - Mar 3</div>
-            </div>
-            <div class="mongolian-script" id="nine-8-script">ᠨᠠᠢᠮᠠᠨ ᠶᠢᠰᠦ</div>
-          </div>
-
-          <div class="nine-card" data-nine="9">
-            <div class="card-content">
-              <div class="nine-label" id="nine-9-label">Ninth Nine</div>
-              <h3 class="nine-name" id="nine-9-name">Nine of Warmth</h3>
-              <p class="nine-context" id="nine-9-context">Spring warmth arrives</p>
-              <div class="nine-dates" id="nine-9-dates">Mar 4 - Mar 12</div>
-            </div>
-            <div class="mongolian-script" id="nine-9-script">ᠶᠢᠰᠦᠨ ᠶᠢᠰᠦ</div>
-          </div>
-        </div>
-
-        <!-- Current status card -->
-        <div class="status-card">
-          <div class="status-header">
-            <span>Today's Nine:</span>
-          </div>
-          <h2 class="current-nine" id="current-nine">Fifth Nine,<br />Day 3</h2>
-          <div class="status-divider"></div>
-          <div class="current-phase">
-            <span>Current Phase:</span>
-            <h3 id="current-phase">Deep Winter</h3>
-          </div>
-          <div class="phase-icon" id="phase-icon">❄️</div>
-        </div>
-      </main>
-
-      <!-- Footer -->
-      <footer class="footer">
-        <div class="footer-date" id="footer-date"></div>
-        <div class="footer-attribution">
-          2025 Telmuun Sukhbaatar
-          <a
-            href="https://github.com/teedger"
-            target="_blank"
-            rel="noopener noreferrer"
-            >@teedger</a
-          >
-        </div>
-      </footer>
+<main>
+  <!-- Hero -->
+  <section class="sec hero" id="top" data-scene="nine" data-cap="Winter, counted in [nines.]">
+    <h1>
+      <span class="l1">Nine nines</span>
+      <span class="l2">of Mongolian winter</span>
+    </h1>
+    <div class="hero-row">
+      <div class="hero-txt">
+        <p class="lede">Mongolia counts its coldest season in nine nines: 81 days from the winter solstice to the first thaw.</p>
+        <a class="cta" href="#today"><span id="hero-status">See which nine it is today</span> <span aria-hidden="true">→</span></a>
+        <p class="meta">81 days · 22 Dec to 12 Mar · nine periods of nine days</p>
+      </div>
+      <div class="mongolian-script hero-script" lang="mn-Mong" title="Yisün yisü: nine nines">ᠶᠢᠰᠦᠨ ᠶᠢᠰᠦ</div>
     </div>
+  </section>
 
-    <script src="app.js"></script>
-  </body>
+  <!-- What it is -->
+  <section class="sec" id="what" data-scene="ger" data-cap="Herders counted the cold [by hand.]">
+    <div class="txt">
+      <h2><span class="w">What is</span> <span class="c">the Nine Calendar?</span></h2>
+      <p>Long before weather apps, herders on the Mongolian steppe tracked winter with a simple count. It starts on the winter solstice, the longest night of the year, and splits the coldest season into nine periods of nine days: 81 days in all.</p>
+      <p>Each period is called a “nine”, and each nine carries a short saying about what the cold can do. Milk vodka freezes. A young ox’s horns crack. Then, slowly, roads show through the snow and the hilltops turn bare.</p>
+      <p>The count is still part of daily life. People say which nine it is the way others mention the forecast, and they know that when the fifth nine comes, the worst is behind them. A similar count of nine nines is kept in northern China.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="sec" id="how" data-scene="grid" data-cap="Nine periods. Nine days each. [81 days.]">
+    <div class="txt">
+      <h2><span class="w">How</span> <span class="c">the count works</span></h2>
+      <p>Day 1 is 22 December. Every nine lasts exactly nine days, with no exceptions, so the calendar is the same every year. Day 81 falls on 12 March, or 11 March when February has 29 days.</p>
+      <p>The model on the right shows all 81 days, one row per nine. Taller columns are colder: the third and fourth nines, in the middle of January, are traditionally the hardest days of the year. <span class="hl-today">The red column is today.</span></p>
+      <ol class="steps">
+        <li><b>Nines 1–4</b> The cold deepens.</li>
+        <li><b>Nine 5</b> The turn: the worst is over.</li>
+        <li><b>Nines 6–9</b> Snow thins, the ground thaws, spring arrives.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- The nine periods -->
+  <section class="sec period" id="nine-1" data-nine="1" data-scene="bottle" data-cap="Even milk vodka [freezes.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">1</span><span data-f="label">First Nine</span> · <span class="range">22 Dec – 30 Dec</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠨᠢᠭᠡ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Ice</h2>
+          <p class="saying" data-f="context">Traditional milk vodka will freeze</p>
+        </div>
+      </div>
+      <p>The count opens on the solstice. Herders distil a clear, mild spirit from fermented milk, and in the first nine it freezes in a cold corner of the ger. The days are at their shortest: in Ulaanbaatar the sun is up for less than nine hours.</p>
+      <p class="days">Days 1–9 of 81</p>
+    </div>
+  </section>
+
+  <section class="sec period" id="nine-2" data-nine="2" data-scene="flake" data-cap="Stronger spirit, [harder frost.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">2</span><span data-f="label">Second Nine</span> · <span class="range">31 Dec – 8 Jan</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠬᠣᠶᠠᠷ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Frost</h2>
+          <p class="saying" data-f="context">Even quadruple-distilled milk vodka will freeze</p>
+        </div>
+      </div>
+      <p>Distil milk vodka again and again and it grows stronger and harder to freeze. When even that turns to ice, the cold has settled in for good. The New Year falls here, and nights far below −30 °C are normal across the countryside.</p>
+      <p class="days">Days 10–18 of 81</p>
+    </div>
+  </section>
+
+  <section class="sec period" id="nine-3" data-nine="3" data-scene="horns3" data-cap="Cold enough to crack [a horn.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">3</span><span data-f="label">Third Nine</span> · <span class="range">9 Jan – 17 Jan</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠭᠤᠷᠪᠠᠨ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Immense Cold</h2>
+          <p class="saying" data-f="context">A three-year-old cow's horns will freeze</p>
+        </div>
+      </div>
+      <p>The heart of winter. The saying goes that the cold can freeze and crack the horns of a three-year-old ox. Herders keep their animals close to shelter, feed them more, and travel only when they must.</p>
+      <p class="days">Days 19–27 of 81</p>
+    </div>
+  </section>
+
+  <section class="sec period" id="nine-4" data-nine="4" data-scene="horns4" data-cap="The deepest [cold of the year.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">4</span><span data-f="label">Fourth Nine</span> · <span class="range">18 Jan – 26 Jan</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠳᠥᠷᠪᠡᠨ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Deep Winter</h2>
+          <p class="saying" data-f="context">A four-year-old cow's horns will freeze</p>
+        </div>
+      </div>
+      <p>Now even a grown ox’s horns are not safe. The fourth nine closes the coldest stretch of the year. In a hard winter this is when a dzud, a disaster of deep snow and frozen pasture, puts whole herds at risk.</p>
+      <p class="days">Days 28–36 of 81</p>
+    </div>
+  </section>
+
+  <section class="sec period" id="nine-5" data-nine="5" data-scene="bowl" data-cap="The worst [is behind us.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">5</span><span data-f="label">Fifth Nine</span> · <span class="range">27 Jan – 4 Feb</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠲᠠᠪᠤᠨ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Thaw</h2>
+          <p class="saying" data-f="context">Raw rice left on a plate will no longer freeze</p>
+        </div>
+      </div>
+      <p>The turning point. The days are clearly longer than at the solstice and the midday sun has a little warmth in it, enough that rice left out on a plate stays soft. It is still winter, but the cold has started to lose.</p>
+      <p class="days">Days 37–45 of 81</p>
+    </div>
+  </section>
+
+  <section class="sec period" id="nine-6" data-nine="6" data-scene="road" data-cap="The roads [come back.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">6</span><span data-f="label">Sixth Nine</span> · <span class="range">5 Feb – 13 Feb</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠵᠢᠷᠭᠤᠭᠠᠨ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Defrost</h2>
+          <p class="saying" data-f="context">The roads will emerge from under the snow</p>
+        </div>
+      </div>
+      <p>Snow thins and the packed tracks across the steppe show through again. Travel gets easier, just in time for visiting: Tsagaan Sar, the Lunar New Year, usually falls in the later nines, when families ride and drive across the country to see each other.</p>
+      <p class="days">Days 46–54 of 81</p>
+    </div>
+  </section>
+
+  <section class="sec period" id="nine-7" data-nine="7" data-scene="hills" data-cap="The hilltops [turn bare.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">7</span><span data-f="label">Seventh Nine</span> · <span class="range">14 Feb – 22 Feb</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠳᠣᠯᠤᠭᠠᠨ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Melting</h2>
+          <p class="saying" data-f="context">Hilltop snow will melt</p>
+        </div>
+      </div>
+      <p>The sun now melts snow on the tops of hills and on slopes that face it. From a distance the land turns patchy, brown and white, and herders can see where the first grass will be.</p>
+      <p class="days">Days 55–63 of 81</p>
+    </div>
+  </section>
+
+  <section class="sec period" id="nine-8" data-nine="8" data-scene="mud" data-cap="Footsteps [in the mud.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">8</span><span data-f="label">Eighth Nine</span> · <span class="range">23 Feb – 3 Mar</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠨᠠᠢᠮᠠᠨ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Mud</h2>
+          <p class="saying" data-f="context">Footsteps will make squelching sounds in the mud</p>
+        </div>
+      </div>
+      <p>The ground thaws by day and freezes again by night. Paths turn to mud, and every footstep squelches. It is messy, and it is the most welcome mud of the year.</p>
+      <p class="days">Days 64–72 of 81</p>
+    </div>
+  </section>
+
+  <section class="sec period" id="nine-9" data-nine="9" data-scene="sun" data-cap="Spring warmth [arrives.]">
+    <div class="txt">
+      <p class="kicker"><span class="n">9</span><span data-f="label">Ninth Nine</span> · <span class="range">4 Mar – 12 Mar</span><span class="now">Now</span></p>
+      <div class="ph">
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠶᠢᠰᠦᠨ ᠶᠢᠰᠦ</div>
+        <div>
+          <h2 data-f="title">Nine of Warmth</h2>
+          <p class="saying" data-f="context">Spring warmth arrives</p>
+        </div>
+      </div>
+      <p>On day 81 the count ends and, by the calendar, winter is over. Mongolian spring is famously windy and changeable, and snowstorms can still blow in until May, but the long cold is done.</p>
+      <p class="days">Days 73–81 of 81</p>
+    </div>
+  </section>
+
+  <!-- Today -->
+  <section class="sec today" id="today" data-scene="count" data-cap="Today, [by the count.]">
+    <div class="txt">
+      <p class="kicker" id="today-date">Today</p>
+      <h2 id="today-title"><span class="w">Today</span></h2>
+      <p class="today-sub" id="today-sub">Open this page any day of the year to see where the count stands.</p>
+      <dl class="facts" id="today-facts"></dl>
+    </div>
+  </section>
+
+  <!-- All nine at a glance -->
+  <section class="sec glance" id="glance" data-scene="snow" data-cap="All nine, [at a glance.]">
+    <h2><span class="w">All nine</span> <span class="c">at a glance</span></h2>
+    <div class="nine-cards">
+      <a class="nine-card" data-nine="1" href="#nine-1">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">First Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Ice</h3>
+          <p class="nine-context" data-f="context">Traditional milk vodka will freeze</p>
+          <div class="nine-dates">Dec 22 - Dec 30</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠨᠢᠭᠡ ᠶᠢᠰᠦ</div>
+      </a>
+      <a class="nine-card" data-nine="2" href="#nine-2">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">Second Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Frost</h3>
+          <p class="nine-context" data-f="context">Even quadruple-distilled milk vodka will freeze</p>
+          <div class="nine-dates">Dec 31 - Jan 8</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠬᠣᠶᠠᠷ ᠶᠢᠰᠦ</div>
+      </a>
+      <a class="nine-card" data-nine="3" href="#nine-3">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">Third Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Immense Cold</h3>
+          <p class="nine-context" data-f="context">A three-year-old cow's horns will freeze</p>
+          <div class="nine-dates">Jan 9 - Jan 17</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠭᠤᠷᠪᠠᠨ ᠶᠢᠰᠦ</div>
+      </a>
+      <a class="nine-card" data-nine="4" href="#nine-4">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">Fourth Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Deep Winter</h3>
+          <p class="nine-context" data-f="context">A four-year-old cow's horns will freeze</p>
+          <div class="nine-dates">Jan 18 - Jan 26</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠳᠥᠷᠪᠡᠨ ᠶᠢᠰᠦ</div>
+      </a>
+      <a class="nine-card" data-nine="5" href="#nine-5">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">Fifth Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Thaw</h3>
+          <p class="nine-context" data-f="context">Raw rice left on a plate will no longer freeze</p>
+          <div class="nine-dates">Jan 27 - Feb 4</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠲᠠᠪᠤᠨ ᠶᠢᠰᠦ</div>
+      </a>
+      <a class="nine-card" data-nine="6" href="#nine-6">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">Sixth Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Defrost</h3>
+          <p class="nine-context" data-f="context">The roads will emerge from under the snow</p>
+          <div class="nine-dates">Feb 5 - Feb 13</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠵᠢᠷᠭᠤᠭᠠᠨ ᠶᠢᠰᠦ</div>
+      </a>
+      <a class="nine-card" data-nine="7" href="#nine-7">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">Seventh Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Melting</h3>
+          <p class="nine-context" data-f="context">Hilltop snow will melt</p>
+          <div class="nine-dates">Feb 14 - Feb 22</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠳᠣᠯᠤᠭᠠᠨ ᠶᠢᠰᠦ</div>
+      </a>
+      <a class="nine-card" data-nine="8" href="#nine-8">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">Eighth Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Mud</h3>
+          <p class="nine-context" data-f="context">Footsteps will make squelching sounds in the mud</p>
+          <div class="nine-dates">Feb 23 - Mar 3</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠨᠠᠢᠮᠠᠨ ᠶᠢᠰᠦ</div>
+      </a>
+      <a class="nine-card" data-nine="9" href="#nine-9">
+        <div class="card-content">
+          <div class="nine-label" data-f="label">Ninth Nine</div>
+          <h3 class="nine-name" data-f="title">Nine of Warmth</h3>
+          <p class="nine-context" data-f="context">Spring warmth arrives</p>
+          <div class="nine-dates">Mar 4 - Mar 12</div>
+        </div>
+        <div class="mongolian-script" lang="mn-Mong" data-f="script">ᠶᠢᠰᠦᠨ ᠶᠢᠰᠦ</div>
+      </a>
+    </div>
+    <p class="note">The sayings are traditional folk observations, not forecasts. Dates follow the fixed start on 22 December.</p>
+  </section>
+
+  <footer class="foot" data-scene="snow">
+    <div class="foot-date" id="footer-date"></div>
+    <p>Made by <a href="https://telmuun.com">Telmuun Sukhbaatar</a> · <a href="https://github.com/teedger/nineCalendar">Source on GitHub</a></p>
+  </footer>
+</main>
+
+<div class="dock" aria-label="81 days of the count">
+  <p class="cap-label">Nine Calendar · live count</p>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <div class="ticks" id="ticks"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
 </html>
