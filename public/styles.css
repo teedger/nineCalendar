@@ -129,7 +129,7 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  height: 180px;
+  min-height: 180px;
   display: grid;
   grid-template-columns: 3fr 1fr;
   gap: 0.5rem;
@@ -372,7 +372,7 @@ body {
 
   .nine-card {
     padding: 1rem 1.25rem;
-    min-height: 130px;
+    min-height: 180px;
   }
 
   .nine-name {
@@ -412,7 +412,7 @@ body {
 
   .nine-card {
     padding: 1rem 1.25rem;
-    min-height: 120px;
+    min-height: 180px;
   }
 
   .nine-label {
