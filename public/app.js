@@ -221,7 +221,7 @@ const scene = (() => {
   const SH = {};
   SH.nine = () => [[0.9, textSampler('9', '"TikTok Sans", "Arial Black", sans-serif', 900, 'expanded', 0.3, 0)], [0.1, specks(2.6, 2.4, 1.2, 6)]];
 
-  SH.ger = () => {
+  SH.ger = (warm = false) => {
     const wall = () => { // lattice wall (khana)
       const a = R() * PI * 2, y = -0.55 + R() * 0.55;
       let r = 0.72;
@@ -232,12 +232,18 @@ const scene = (() => {
     };
     const roof = () => { const t = R(), a = R() * PI * 2, r = 0.78 - t * 0.64, y = t * 0.36; const pole = Math.abs(((a / (PI * 2) * 36) % 1) - 0.5) < 0.1; return [Math.cos(a) * r, y + (pole ? 0.01 : 0), Math.sin(a) * r, pole ? 1 : 0]; };
     const crown = tube(t => [Math.cos(t * PI * 2) * 0.14, 0.37, Math.sin(t * PI * 2) * 0.14], () => 0.02, 1);
-    const door = () => { const a = PI / 2 + (R() - 0.5) * 0.36, y = -0.55 + R() * 0.38; return [Math.cos(a) * 0.735, y, Math.sin(a) * 0.735, 2]; };
+    const door = () => { const a = PI / 2 + (R() - 0.5) * 0.36, y = -0.55 + R() * 0.38; return [Math.cos(a) * 0.735, y, Math.sin(a) * 0.735, warm ? 3 : 2]; };
     const ground = () => { const a = R() * PI * 2, r = 0.7 + Math.sqrt(R()) * 0.55; return [Math.cos(a) * r, -0.56 - R() * 0.03, Math.sin(a) * r, 6]; };
     const pipe = line([0.26, 0.2, -0.05], [0.26, 0.62, -0.05], 1, 0.03);
     const smoke = () => { const t = R(); return [0.26 + Math.sin(t * 7) * 0.05 * t + t * 0.18 + (R() - .5) * 0.07 * (1 + t), 0.64 + t * 0.42, -0.05 + (R() - .5) * 0.07 * (1 + t), 6]; };
+    if (warm) { // lamplight spilling from the door onto the snow, and a few stars
+      const glow = () => { const a = PI / 2 + (R() - 0.5) * 0.5, r = 0.76 + R() * R() * 0.55; return [Math.cos(a) * r + (R() - .5) * 0.12 * (r - 0.7), -0.555, Math.sin(a) * r, 3]; };
+      const stars = () => [(R() - .5) * 2.6, 0.55 + R() * 0.7, -0.4 - R() * 0.6, 3];
+      return [[0.27, wall], [0.25, roof], [0.03, crown], [0.07, door], [0.17, ground], [0.07, glow], [0.03, pipe], [0.07, smoke], [0.04, stars]];
+    }
     return [[0.3, wall], [0.27, roof], [0.03, crown], [0.07, door], [0.22, ground], [0.03, pipe], [0.08, smoke]];
   };
+  SH.story = () => SH.ger(true);
 
   SH.grid = () => {
     const day = st.during ? st.day : 0;
@@ -366,7 +372,7 @@ const scene = (() => {
 
   /* layout per scene: spin = full turn or gentle sway, pitch tilts flat scenes toward the camera */
   const LOOK = {
-    nine: { spin: 0, pitch: 0.05, size: 0.95 }, ger: { spin: 1, pitch: 0.32, size: 0.85 }, grid: { spin: 0, pitch: 0.5, size: 0.85, yaw: 0.6 },
+    nine: { spin: 0, pitch: 0.05, size: 0.95 }, ger: { spin: 1, pitch: 0.32, size: 0.85 }, story: { spin: 0, pitch: 0.28, size: 0.85, yaw: 0.25 }, grid: { spin: 0, pitch: 0.5, size: 0.85, yaw: 0.6 },
     bottle: { spin: 1, pitch: 0.18 }, flake: { spin: 0, pitch: 0.1 }, horns3: { spin: 0, pitch: 0.12 }, horns4: { spin: 0, pitch: 0.12 },
     bowl: { spin: 1, pitch: 0.42, size: 0.9 }, road: { spin: 1, pitch: 0.6, size: 0.78 }, hills: { spin: 1, pitch: 0.5, size: 0.78 },
     mud: { spin: 1, pitch: 0.75, size: 0.78 }, sun: { spin: 0, pitch: 0.12 }, count: { spin: 0, pitch: 0.05, size: 0.95 },
