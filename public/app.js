@@ -94,7 +94,7 @@ function fillDates() {
   $('#footer-date').textContent = `${WD[today.getDay()]}, ${MONTH[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
 }
 fillDates();
-if (!st.during) $('.hl-today').textContent = 'When the count is running, today’s column turns red.';
+if (!st.during) $('.hl-today').textContent = 'When the count is running, today’s column turns brown.';
 
 /* ---------------- Dock: 81-day scrubber shaped like the cold curve ---------------- */
 const cold = d => { // 1..81 → 0..1, coldest around day 27
@@ -154,11 +154,11 @@ const scene = (() => {
   const gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false });
   if (!gl) { document.documentElement.classList.add('no3d'); return null; }
   const small = innerWidth < 820;
-  const N = small ? 4200 : 7400, SN = small ? 260 : 520;
+  const N = small ? 4200 : 7400, SN = small ? 520 : 1100;
   const R = Math.random, PI = Math.PI;
 
   /* palette from CSS, so dark mode just works */
-  const KEYS = ['--blue', '--ink', '--red', '--gold', '--brown', '--green', '--ice'];
+  const KEYS = ['--blue', '--bark', '--red', '--gold', '--brown', '--green', '--ice'];
   let pal = [];
   function readPalette() {
     const cs = getComputedStyle(document.documentElement);
@@ -403,8 +403,8 @@ void main(){
   vc = c;
   if (isFlat > .5) {
     gl_Position = vec4(p.xy, 0., 1.);
-    gl_PointSize = ps * a.x * .55;
-    va = .55 * a.y;
+    gl_PointSize = ps * a.x * .9;
+    va = .9 * a.y;
     return;
   }
   vec3 q = Rm * (p + .006 * vec3(sin(time*.9 + a.y*40.), cos(time*.7 + a.y*31.), 0.));
@@ -417,9 +417,14 @@ void main(){
   const fs = `
 precision mediump float;
 varying vec3 vc; varying float va;
+uniform float fFlat;
 void main(){
   vec2 d = gl_PointCoord - .5; float r = length(d);
   if (r > .5) discard;
+  if (fFlat > .5) { // soft snowflake: white core, sky-blue rim
+    gl_FragColor = vec4(mix(vec3(1.), vc, smoothstep(.12, .45, r)), va * smoothstep(.5, .3, r));
+    return;
+  }
   gl_FragColor = vec4(vc, va * smoothstep(.5, .15, r));
 }`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
@@ -427,7 +432,7 @@ void main(){
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); document.documentElement.classList.add('no3d'); return null; }
   gl.useProgram(prog);
-  const U = {}; for (const n of ['Rm', 'off', 'asp', 'k', 'ps', 'dist', 'time', 'isFlat', 'fade']) U[n] = gl.getUniformLocation(prog, n);
+  const U = {}; for (const n of ['Rm', 'off', 'asp', 'k', 'ps', 'dist', 'time', 'isFlat', 'fFlat', 'fade']) U[n] = gl.getUniformLocation(prog, n);
   const A = { p: gl.getAttribLocation(prog, 'p'), c: gl.getAttribLocation(prog, 'c'), a: gl.getAttribLocation(prog, 'a') };
 
   const cur = new Float32Array(N * 3), col = new Float32Array(N * 3), aux = new Float32Array(N * 2), rate = new Float32Array(N);
@@ -437,7 +442,7 @@ void main(){
   for (let i = 0; i < N * 3; i++) cur[i] = (R() - 0.5) * 4;
 
   const sp = new Float32Array(SN * 3), scol = new Float32Array(SN * 3), saux = new Float32Array(SN * 2), svel = new Float32Array(SN * 2);
-  for (let i = 0; i < SN; i++) { sp[i * 3] = R() * 2 - 1; sp[i * 3 + 1] = R() * 2 - 1; saux[i * 2] = 1 + R() * 2.6; saux[i * 2 + 1] = 0.35 + R() * 0.65; svel[i * 2] = 0.03 + R() * 0.06; svel[i * 2 + 1] = R() * PI * 2; }
+  for (let i = 0; i < SN; i++) { sp[i * 3] = R() * 2 - 1; sp[i * 3 + 1] = R() * 2 - 1; saux[i * 2] = 0.8 + R() * R() * 4.2; saux[i * 2 + 1] = 0.35 + R() * 0.65; svel[i * 2] = 0.03 + R() * 0.06; svel[i * 2 + 1] = R() * PI * 2; }
 
   const mk = () => gl.createBuffer();
   const B = { p: mk(), c: mk(), a: mk(), sp: mk(), sc: mk(), sa: mk() };
@@ -532,7 +537,7 @@ void main(){
     gl.uniform1f(U.dist, 3.2); gl.uniform1f(U.time, reduce ? 0 : t);
 
     const draw = (bp, bc, ba, n, flat, fade) => {
-      gl.uniform1f(U.isFlat, flat); gl.uniform1f(U.fade, fade);
+      gl.uniform1f(U.isFlat, flat); gl.uniform1f(U.fFlat, flat); gl.uniform1f(U.fade, fade);
       gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.enableVertexAttribArray(A.p); gl.vertexAttribPointer(A.p, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, bc); gl.enableVertexAttribArray(A.c); gl.vertexAttribPointer(A.c, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, ba); gl.enableVertexAttribArray(A.a); gl.vertexAttribPointer(A.a, 2, gl.FLOAT, false, 0, 0);
