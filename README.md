@@ -30,15 +30,16 @@ The calendar now displays different seasonal messages throughout the year:
 
 Each season features unique animations and beautiful background images that capture the essence of Mongolian landscapes.
 
-## Features
+## Design (December 2026)
 
-- **Year-Round Tracking**: Displays the appropriate season and message for any day of the year
-- **Real-time Period Tracking**: Automatically calculates and displays the current Nine period during winter
-- **Seasonal Animations**: Each season has unique animations (snowflakes, flowers, sun rays, falling leaves)
-- **Traditional Design**: Incorporates traditional Mongolian design elements and colors
-- **Rotating Landscapes**: Beautiful Mongolian landscape images that change every 8 seconds
-- **Responsive Design**: Works beautifully on desktop, tablet, and mobile devices
-- **Mongolian Language**: Authentic Mongolian text and descriptions
+A scroll-driven 3D page in the spirit of telmuun.com v3: light, poster type, one particle scene.
+
+- **3D scene**: about 7,000 snow-like particles drawn with plain WebGL (no libraries) in `public/app.js`. As you scroll they morph into a "9", a ger, a 3D bar model of all 81 days, and one object per nine (milk vodka bottle, snowflake, ox horns, rice bowl, road, hills, footprints, spring sun), then today's day number.
+- **81-day scrubber**: the bar at the bottom has one tick per day, shaped like the cold curve. Today is red; click a group to jump to that nine.
+- **Today**: the page works out where the count stands for any date. Test a date with `?date=2027-01-15`.
+- **Mongolian script**: vertical (`writing-mode: vertical-lr`), Noto Sans Mongolian, text from `public/nine-translation.json`. Everything else is in English.
+- **Fonts** are self-hosted in `public/fonts/` (TikTok Sans, Noto Sans Display, Literata, IBM Plex Mono, Noto Sans Mongolian; all SIL Open Font License).
+- Light and dark mode follow the system setting; motion stops under "reduce motion".
 
 ## Installation
 
@@ -68,10 +69,12 @@ http://localhost:3000
 ```
 nineCalendar/
 ├── server.js           # Express server
-├── public/
-│   ├── index.html      # Main HTML file
-│   ├── styles.css      # Styling with traditional Mongolian design
-│   └── app.js          # Calendar logic and animations
+├── public/                 # Published to GitHub Pages on every push to main
+│   ├── index.html          # All page text (English + Mongolian script)
+│   ├── styles.css          # Layout and type
+│   ├── app.js              # Date logic, scroll story, WebGL particle scene
+│   ├── nine-translation.json  # Names, sayings and Mongolian script of the nine
+│   └── fonts/              # Self-hosted fonts
 ├── package.json
 └── README.md
 ```
