@@ -32,14 +32,15 @@ Each season features unique animations and beautiful background images that capt
 
 ## Design (December 2026)
 
-A scroll-driven 3D page in the spirit of telmuun.com v3: light, poster type, one particle scene.
+An interactive newspaper front page, built from the sample Telmuun approved on 18 Dec 2026 (`design/newspaper-sample.html`, spec in `design/NEWSPAPER-SPEC.md`).
 
-- **3D scene**: about 7,000 snow-like particles drawn with plain WebGL (no libraries) in `public/app.js`. As you scroll they morph into a "9", a ger, a 3D bar model of all 81 days, and one object per nine (milk vodka bottle, snowflake, ox horns, rice bowl, road, hills, footprints, spring sun), then today's day number.
-- **81-day scrubber**: the bar at the bottom has one tick per day, shaped like the cold curve. Today is red; click a group to jump to that nine.
-- **Today**: the page works out where the count stands for any date. Test a date with `?date=2027-01-15`.
-- **Mongolian script**: vertical (`writing-mode: vertical-lr`), Noto Sans Mongolian, text from `public/nine-translation.json`. Everything else is in English.
-- **Fonts** are self-hosted in `public/fonts/` (TikTok Sans, Noto Sans Display, Literata, IBM Plex Mono, Noto Sans Mongolian; all SIL Open Font License).
-- Light and dark mode follow the system setting; motion stops under "reduce motion".
+- **Front page**: blackletter masthead, a lead article on the count, a "Today, by the count" box with an 81-square strip (one square per day, one block per nine), and all nine nines as a 3x3 grid (2 columns under 860px, 1 under 520px). Each nine has a small looping ink drawing of its saying and an icon next to its number.
+- **Articles**: click a nine (or a block in the Today strip) to open its full article: headline, deck, vertical Mongolian script, large drawing, three columns with a drop cap, an aside row and an ulzii knot end mark. Prev/Next, the arrow keys and Esc work, and `#nine-1` to `#nine-9` link straight to an article.
+- **Ornaments**: alkhan khee border, ulzii knot, horn hooks in the Today box corners, and the "Winter is for stories" feature with a ger, a horse and a sheep.
+- **Today**: the page works out where the count stands for any date, with a countdown before 22 December and outside the season. Test a date with `?date=2027-01-12`.
+- **Mongolian script**: vertical (`writing-mode: vertical-lr`), Noto Sans Mongolian; the names, sayings and script of the nine come from `public/nine-translation.json`. Everything else is in English.
+- **Fonts** are self-hosted in `public/fonts/`, Latin subset woff2: UnifrakturMaguntia (masthead), Playfair Display (headlines), Old Standard TT (body), plus Noto Sans Mongolian. All SIL Open Font License.
+- Light and dark ("night edition") follow the system setting; motion stops under "reduce motion". No WebGL, no libraries, no build step.
 
 ## Installation
 
@@ -70,9 +71,9 @@ http://localhost:3000
 nineCalendar/
 ├── server.js           # Express server
 ├── public/                 # Published to GitHub Pages on every push to main
-│   ├── index.html          # All page text (English + Mongolian script)
+│   ├── index.html          # Front page markup (masthead, lead, Today box, feature)
 │   ├── styles.css          # Layout and type
-│   ├── app.js              # Date logic, scroll story, WebGL particle scene
+│   ├── app.js              # Date logic, ink drawings, the nine grid and article pages
 │   ├── nine-translation.json  # Names, sayings and Mongolian script of the nine
 │   └── fonts/              # Self-hosted fonts
 ├── package.json
