@@ -1,34 +1,31 @@
 # Есийн Тоолол - Mongolian Nine Calendar
 
-A beautiful web application that tracks the traditional Mongolian winter calendar system of the Nine periods (Есийн тоолол) and displays year-round seasonal changes.
+A newspaper front page for the Mongolian winter count, the nine nines (Есийн тоолол). It shows which nine it is today and tells the story of each one.
+
+Live: https://teedger.github.io/nineCalendar/
 
 ## About the Nine Periods
 
-In Mongolian tradition, the coldest part of winter is divided into nine periods called "Ес" (Nine), each lasting exactly 9 days, for a total of 81 days. This period begins on December 22nd each year and marks the journey from the depths of winter to the arrival of spring.
+In Mongolian tradition, the coldest part of winter is divided into nine periods called "Ес" (Nine), each lasting exactly 9 days, for a total of 81 days. The count begins on 22 December each year and ends on 12 March (11 March in a leap year).
 
 ### The Nine Periods:
 
-1. **Нэрмэл архи хөлдөнө** - Even diluted alcohol freezes
-2. **Хорз архи хөлдөнө** - Strong alcohol freezes
-3. **Гунан үхрийн эвэр хуга хөлдөнө** - Three-year-old ox's horns freeze
-4. **Дөнөн үхрийн эвэр хуга хөлдөнө** - Four-year-old ox's horns freeze
-5. **Тавьсан будаа хөлдөхгүй** - Placed porridge doesn't freeze
-6. **Зурайсан зам гарна** - Trails on ice become visible
-7. **Довын толгой борлоно** - Hill tops turn gray with new growth
-8. **Нал, шал болно** - Ground becomes muddy
-9. **Ерийн дулаан болно** - Normal warmth returns - Spring arrives!
+The Mongolian sayings, with the names and translations the site uses:
 
-## Year-Round Seasonal Tracking
+1. **Нэрмэл архи хөлдөнө** - Nine of Ice: traditional milk vodka will freeze
+2. **Хорз архи хөлдөнө** - Nine of Frost: even quadruple-distilled milk vodka will freeze
+3. **Гунан үхрийн эвэр хуга хөлдөнө** - Nine of Immense Cold: a three-year-old cow's horns will freeze
+4. **Дөнөн үхрийн эвэр хуга хөлдөнө** - Nine of Deep Winter: a four-year-old cow's horns will freeze
+5. **Тавьсан будаа хөлдөхгүй** - Nine of Thaw: raw rice left on a plate will no longer freeze
+6. **Зурайсан зам гарна** - Nine of Defrost: the roads will emerge from under the snow
+7. **Довын толгой борлоно** - Nine of Melting: hilltop snow will melt
+8. **Нал, шал болно** - Nine of Mud: footsteps will make squelching sounds in the mud
+9. **Ерийн дулаан болно** - Nine of Warmth: spring warmth arrives
 
-The calendar now displays different seasonal messages throughout the year:
+## What the Page Shows Through the Year
 
-- **December 1-21**: "Ес эхлээгүй байна" (Nine hasn't started yet) - Countdown to winter's coldest period
-- **December 22 - March 12 (81 days)**: The Nine Periods - Detailed tracking of each 9-day period
-- **March 13 - May 31**: "Хавар ирлээ" (Spring has arrived) - Spring season with blooming flowers
-- **June 1 - August 31**: "Аагим зуны цаг" (Hot summer days) - Summer season with bright sun
-- **September 1 - November 30**: "Намрын налгар өдрүүд" (Autumn's colorful days) - Autumn with falling leaves
-
-Each season features unique animations and beautiful background images that capture the essence of Mongolian landscapes.
+- **22 December to 12 March**: the day of the count (1 to 81), the current nine and its saying, the dates of this nine and the next, and the days left.
+- **The rest of the year**: a countdown to the next 22 December, with the dates the count begins and ends.
 
 ## Design (December 2026)
 
@@ -69,49 +66,39 @@ http://localhost:3000
 
 ```
 nineCalendar/
-├── server.js           # Express server
+├── server.js           # Express server for running it locally
 ├── public/                 # Published to GitHub Pages on every push to main
 │   ├── index.html          # Front page markup (masthead, lead, Today box, feature)
-│   ├── styles.css          # Layout and type
+│   ├── styles.css          # Layout, type and colors
 │   ├── app.js              # Date logic, ink drawings, the nine grid and article pages
 │   ├── nine-translation.json  # Names, sayings and Mongolian script of the nine
+│   ├── favicon.svg
+│   ├── og.jpg              # Picture shown when the link is shared
 │   └── fonts/              # Self-hosted fonts
+├── design/                 # Approved sample, spec and favicon source
+├── .github/workflows/pages.yml  # GitHub Pages deploy
+├── LOG.md                  # Change log
 ├── package.json
 └── README.md
 ```
 
 ## Technology Stack
 
-- **Backend**: Node.js with Express
-- **Frontend**: Vanilla JavaScript, HTML5, CSS3
-- **Fonts**: Noto Sans Mongolian, Noto Serif
-- **Images**: Unsplash & Pexels (free high-quality landscape photos)
-
-## Design Elements
-
-The website incorporates traditional Mongolian cultural elements:
-
-- **Colors**: Gold (#D4AF37), Deep Blue (#1E3A5F), Crimson (#DC143C), Sky Blue (#87CEEB)
-- **Patterns**: Traditional Mongolian decorative borders
-- **Animations**: Seasonal animations including snowflakes, ice crystals, and spring growth
-- **Typography**: Mongolian-friendly fonts for authentic text display
+- **Site**: plain HTML, CSS and JavaScript. It is static, so any web server can host `public/`.
+- **Hosting**: GitHub Pages, deployed by GitHub Actions.
+- **Local server**: Node.js with Express (`server.js`).
+- **Drawings and icons**: inline SVG, animated with CSS.
 
 ## Customization
 
-You can customize various aspects of the calendar:
-
-- **Start Date**: Modify the start date in `public/app.js` (currently December 22nd)
-- **Images**: Add your own landscape images to the `landscapeImages` array in `app.js`
-- **Colors**: Adjust CSS variables in `public/styles.css` under `:root`
-- **Animations**: Modify or add new animations in the `createAnimation()` function
+- **Names, sayings and Mongolian script**: `public/nine-translation.json`
+- **Article texts and drawings**: the `A` (articles), `D` (drawings) and `I` (icons) objects at the top of `public/app.js`
+- **Start date**: 22 December, set in the date logic of `public/app.js`. The front page text in `public/index.html` names the dates too.
+- **Colors**: the CSS variables under `:root` in `public/styles.css`. Each has a light and a dark value.
 
 ## Browser Support
 
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
-- Opera
+Tested in Chrome. The colors use the CSS `light-dark()` function, so it needs a browser version from 2024 or later (Chrome or Edge 123, Firefox 120, Safari 17.5).
 
 ## License
 
