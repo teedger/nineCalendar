@@ -2,7 +2,7 @@
 
 A newspaper front page for the Mongolian winter count, the nine nines (Есийн тоолол). It shows which nine it is today and tells the story of each one.
 
-Live: https://teedger.github.io/nineCalendar/
+Live: https://9calendar.date/
 
 ## About the Nine Periods
 
