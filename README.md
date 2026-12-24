@@ -111,3 +111,8 @@ Feel free to submit issues and enhancement requests!
 ---
 
 **Хаврын амьсгал хүртэл!** (Until the breath of spring!)
+
+## Japanese edition (/ja/)
+
+- `public/ja/` is the Japanese edition, built from the English page and Telmuun's translation in `i18n/20261224_9calendar_EN-JA.json`. Don't edit `public/ja/index.html` or `public/ja/app.js` by hand. Change the English page or the translation, then run `python3 tools/build_ja.py path/to/NotoSerifJP[wght].ttf` (it also rebuilds the font subset `public/fonts/noto-serif-jp-subset.woff2`).
+- `functions/index.js` (a Cloudflare Pages Function on `/` only) sends visitors in Japan, or whose first browser language is Japanese, to `/ja/`. The "English" and "日本語" links (`/?lang=en`, `/?lang=ja`) save the reader's choice in a cookie, and that choice always wins.
