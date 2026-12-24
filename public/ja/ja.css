@@ -1,0 +1,23 @@
+/* Japanese edition: Mincho type, vertical text in bands (段) like a Japanese newspaper.
+   Loaded after /styles.css on /ja/ only. */
+@font-face{font-family:"Noto Serif JP";font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/noto-serif-jp-subset.woff2) format("woff2")}
+:root{--red:light-dark(#b23a22,#e0765d)}
+body{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;line-break:strict}
+h1,h2,h3,.big,.nine .no,.pull,.aside b,#t-title,.drop::first-letter{font-family:"Playfair Display","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+.box h3,.stamp,.pull footer,.btn{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+*,*::before,*::after{font-style:normal!important}
+.mast h1{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900;letter-spacing:.12em;display:flex;align-items:center;justify-content:center;gap:.25em}
+.abar .t{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900}
+.seal{display:inline-grid;place-items:center;width:1.05em;height:1.05em;font-size:.62em;background:var(--red);color:#fbf6ee;border-radius:3px;letter-spacing:0;font-weight:900;box-shadow:inset 0 0 0 .06em #fbf6ee,inset 0 0 0 .11em var(--red)}
+.lead h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:.02em;border-left:6px solid var(--red);padding-left:12px}
+.big small{font-size:.24em}
+.drop::first-letter{float:none;font:inherit;padding:0;color:inherit}
+.cols p{margin:0;text-indent:1em}
+.vt{writing-mode:vertical-rl;text-orientation:mixed;columns:auto!important;column-rule:none;text-align:justify;line-height:1.85;font-size:16.5px;letter-spacing:.04em;width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0 10px}
+.vt.dan{column-count:2!important;column-gap:1.6em;column-rule:1px solid var(--rule);column-fill:auto;height:calc(2*17em + 1.6em)}
+.feature .vt{height:14em}
+.art .vt{height:15em}
+.vt .tiny{vertical-align:middle}
+.sh h2,.feature h2,.nine h3{letter-spacing:.05em}
+@media(max-width:760px){.vt,.vt.dan,.feature .vt,.art .vt{writing-mode:horizontal-tb;height:auto;column-count:1!important;line-height:1.8}}
+.tcy{text-combine-upright:all}

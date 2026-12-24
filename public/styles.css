@@ -187,3 +187,4 @@ svg{color:var(--ink)}
 /* production additions (not in the sample) */
 #t-title{font-family:"Playfair Display",serif;font-weight:900}
 .btn:disabled{opacity:.35;cursor:default}.btn:disabled:hover{background:none}
+.lang a{text-decoration:none;border:1px solid var(--rule);padding:0 6px}
