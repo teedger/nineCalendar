@@ -4,8 +4,7 @@
 Usage: python3 tools/build_mn.py
 Reads  public/index.html, public/app.js, i18n/20261230_9calendar_EN-MN_draft.json
 Writes public/mn/index.html, public/mn/app.js, public/mn/nine-translation.json
-Fonts: public/mn/mn.css adds Cyrillic subsets of Old Standard TT and Playfair Display
-(the same classic newspaper faces as the English page) and Yeseva One for the masthead.
+Fonts: public/mn/mn.css uses Merriweather (Telmuun's pick, 30 Dec 2026) for the whole page.
 Run it again after any change to the English page or the Mongolian text.
 """
 import html, json, re, sys
@@ -46,10 +45,10 @@ h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property
 h = rep(h, '<meta property="og:url" content="https://9calendar.date/">', '<meta property="og:url" content="https://9calendar.date/mn/">')
 h = rep(h, '<meta name="author" content="Telmuun Sukhbaatar">', f'<meta name="author" content="{e(m["author"])}">')
 h = rep(h, 'href="favicon.svg"', 'href="/favicon.svg"')
-h = h.replace('href="fonts/', 'href="/fonts/')
+h = re.sub(r'<link rel="preload" href="fonts/[^"]*" as="font"[^>]*>\n', '', h)  # English fonts aren't used here
 h = rep(h, '<link rel="stylesheet" href="styles.css">',
-        '<link rel="preload" href="/fonts/old-standard-tt-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n'
-        '<link rel="preload" href="/fonts/yeseva-one-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '<link rel="preload" href="/fonts/merriweather-400.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '<link rel="preload" href="/fonts/merriweather-mast-900.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="stylesheet" href="/styles.css">\n<link rel="stylesheet" href="/mn/mn.css">')
 h = rep(h, '<script src="app.js"></script>', '<script src="/mn/app.js"></script>')
 
