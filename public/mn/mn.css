@@ -1,0 +1,13 @@
+/* Mongolian Cyrillic edition. Loaded after /styles.css on /mn/ only.
+   Same classic newspaper faces as the English page (Old Standard TT, Playfair Display),
+   with their Cyrillic letters (incl. Ө ө Ү ү) added through unicode-range. */
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/old-standard-tt-400-cyrillic.woff2) format("woff2");unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/old-standard-tt-700-cyrillic.woff2) format("woff2");unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:"Old Standard TT";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/old-standard-tt-400-italic-cyrillic.woff2) format("woff2");unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-display-wght-cyrillic.woff2) format("woff2");unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-display-wght-italic-cyrillic.woff2) format("woff2");unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:"Yeseva One";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/yeseva-one-cyrillic.woff2) format("woff2")}
+/* Masthead: the blackletter has no Cyrillic, so a heavy old-style newspaper title face instead */
+.mast h1{font-family:"Yeseva One","Playfair Display",serif;font-weight:400;letter-spacing:.01em}
+.abar .t{font-family:"Yeseva One","Playfair Display",serif;font-weight:400}
+.lang a{text-decoration:none;border:1px solid var(--rule);padding:0 6px}
