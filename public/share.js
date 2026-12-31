@@ -1,10 +1,10 @@
 // Nine Calendar: "Share" and "Post to story" under the Today box.
 // Share sends only the link; its preview picture is /og/<date>.png (functions/og) with today's
 // nine and Ulaanbaatar weather. Post to story shares a ready-made file for the current nine,
-// public/story/nine-N.gif (made by tools/render_share.js), so nothing is recorded on the phone.
+// public/story/nine-N.mp4 (made by tools/render_share.js; a GIF of each is there too), so nothing is recorded on the phone.
 (() => {
   if (!document.getElementById('share')) return;
-  const STORY = 'gif'; // 'gif' or 'mp4': both are made for every nine
+  const STORY = 'mp4'; // 'gif' or 'mp4': both are made for every nine
   const q = new URLSearchParams(location.search).get('date');
   let data = null;
   const load = () => data ? Promise.resolve(data)
@@ -41,7 +41,7 @@
   let file = null, filePromise = null;
   const getFile = () => filePromise || (filePromise = load().then(d => {
     const n = d.on ? d.nine : 1, src = `/story/nine-${n}.${STORY}`;
-    return fetch(src).then(r => r.blob()).then(b => (file = new File([b], `nine-calendar-${STORY === 'gif' ? 'story' : 'story'}-${d.date}.${STORY}`, { type: STORY === 'gif' ? 'image/gif' : 'video/mp4' })));
+    return fetch(src).then(r => r.blob()).then(b => (file = new File([b], `nine-calendar-story-${d.date}.${STORY}`, { type: STORY === 'gif' ? 'image/gif' : 'video/mp4' })));
   }));
   // Fetch it quietly once the page has settled, so the button answers at once.
   setTimeout(() => getFile().catch(() => (filePromise = null)), 2500);
