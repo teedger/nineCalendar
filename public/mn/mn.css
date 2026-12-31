@@ -1,0 +1,15 @@
+/* Mongolian Cyrillic edition. Loaded after /styles.css on /mn/ only.
+   Merriweather throughout (Telmuun's pick, 30 Dec 2026), with full Mongolian Cyrillic (Ө ө Ү ү).
+   Static cuts from the variable font: text (opsz 18), headlines (800, condensed, opsz 72),
+   masthead (900, condensed, opsz 144). */
+@font-face{font-family:"MW Text";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/merriweather-400.woff2) format("woff2")}
+@font-face{font-family:"MW Text";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/merriweather-700.woff2) format("woff2")}
+@font-face{font-family:"MW Text";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/merriweather-400-italic.woff2) format("woff2")}
+@font-face{font-family:"MW Head";font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/merriweather-head-800.woff2) format("woff2")}
+@font-face{font-family:"MW Head";font-style:italic;font-weight:400 900;font-display:swap;src:url(/fonts/merriweather-head-800-italic.woff2) format("woff2")}
+@font-face{font-family:"MW Mast";font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/merriweather-mast-900.woff2) format("woff2")}
+body,.btn,.stamp,.box h3,.pull footer,.deck,.dbl,.by,.legend{font-family:"MW Text",Georgia,serif}
+body{font-size:15.5px}
+h1,h2,h3,.big,.nine .no,#t-title,.drop::first-letter,.pull,.aside b{font-family:"MW Head",Georgia,serif}
+.mast h1,.abar .t{font-family:"MW Mast",Georgia,serif;letter-spacing:0}
+.lang a{text-decoration:none;border:1px solid var(--rule);padding:0 6px}
