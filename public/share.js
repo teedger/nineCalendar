@@ -276,7 +276,7 @@
       msg.textContent = 'This browser can’t record video, so you can save a still picture.'; return;
     }
     const stream = cv.captureStream(FPS);
-    if (ac) { const dest = ac.createMediaStreamDestination(); const st = V ? V.soundtrack : soundtrack; st(ac, dest); st(ac, ac.destination); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }
+    if (ac) { const dest = ac.createMediaStreamDestination(); const st = V ? V.soundtrack : soundtrack; st(ac, dest, d); st(ac, ac.destination, d); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }
     rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6e6 });
     const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
     rec.onstop = () => {

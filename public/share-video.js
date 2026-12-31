@@ -202,42 +202,23 @@
 
   // ---------- Scene 4: milk vodka freezing in the storm, then today's nine ----------
   function s4(c, t, d, art) {
-    sky(c, '#7b8da2', '#cfd9e3');
-    snow(c, t, 1, 900, 1100, 1, .55);
-    const fr = ease(seg(t, .4, 2.2)); // how frozen
-    const vodka = !d.on || d.nine <= 2;
-    c.save(); cam(c, 1 + t * .04, W / 2, 900);
-    path(c, 'M0 1180Q540 1120 1080 1180V1920H0Z', P.paper);
-    if (vodka) {
-      // a wooden stool with a bottle and a bowl of milk vodka
-      path(c, 'M300 1180h480v40h-480Z', P.wood, P.ink, 4); path(c, 'M340 1220l-30 260M740 1220l30 260', null, P.ink, 12);
-      const bx = 450, by = 1180;
-      c.save(); const bottle = new Path2D(`M${bx - 70} ${by}V${by - 360}Q${bx - 70} ${by - 430} ${bx - 26} ${by - 470}V${by - 560}h52V${by - 470}Q${bx + 70} ${by - 430} ${bx + 70} ${by - 360}V${by}Z`);
-      c.fillStyle = 'rgba(255,255,255,.35)'; c.fill(bottle); c.clip(bottle);
-      const lvl = by - 330; c.fillStyle = `rgba(250,248,240,${.75 + fr * .25})`; c.fillRect(bx - 80, lvl, 160, 340);
-      c.fillStyle = `rgba(200,225,245,${fr * .8})`; c.fillRect(bx - 80, by - fr * 600, 160, fr * 600);
-      c.strokeStyle = `rgba(255,255,255,${fr})`; c.lineWidth = 3;
-      for (let i = 0; i < 10; i++) { const y0 = by - i * 52; if (y0 < by - fr * 600) break; c.beginPath(); c.moveTo(bx - 70, y0); c.lineTo(bx - 20 + (i % 3) * 15, y0 - 40); c.lineTo(bx + 10, y0 - 10); c.moveTo(bx + 70, y0 - 20); c.lineTo(bx + 20, y0 - 50); c.stroke(); }
-      c.restore();
-      c.strokeStyle = P.ink; c.lineWidth = 5; c.stroke(new Path2D(`M${bx - 70} ${by}V${by - 360}Q${bx - 70} ${by - 430} ${bx - 26} ${by - 470}V${by - 560}h52V${by - 470}Q${bx + 70} ${by - 430} ${bx + 70} ${by - 360}V${by}Z`));
-      path(c, `M${bx - 30} ${by - 560}h60v-40h-60Z`, P.red, P.ink, 4);
-      path(c, `M${bx - 60} ${by - 250}h120v110h-120Z`, P.cream, P.ink, 3);
-      path(c, `M${bx - 40} ${by - 210}l40-20 40 20-40 20Z`, null, P.blue, 4);
-      blob(c, bx, by - 600, 34, 10, P.snow); blob(c, bx - 60, by - 360, 14, 8, P.snow);
-      // bowl
-      path(c, 'M600 1100q80 100 160 0z', P.paper, P.ink, 4);
-      blob(c, 680, 1100, 80, 16, fr > .6 ? '#d6e8f6' : '#f7f3e8'); c.strokeStyle = P.ink; c.lineWidth = 3; c.beginPath(); c.ellipse(680, 1100, 80, 16, 0, 0, 7); c.stroke();
-      if (fr > .6) { c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke(new Path2D('M630 1100l30-8 20 10 30-12M650 1108l20-14')); }
-      path(c, 'M600 1100q80 100 160 0', null, P.blue, 4);
-    } else if (art) {
-      c.save(); c.translate(W / 2, 880); const a = .9 + .1 * ease(seg(t, 0, .6)); c.scale(a, a); c.drawImage(art, -420, -294, 840, 588); c.restore();
+    const n = d.on ? d.nine : 1, cold = n <= 4;
+    const fr = ease(seg(t, .4, 2.4)); // how far the nine's change has gone (freezing, thawing...)
+    if (cold) { sky(c, '#7b8da2', '#cfd9e3'); snow(c, t, 1, 900, 1100, 1, .55); }
+    else {
+      sky(c, n >= 8 ? '#bfe0f0' : '#cfe0ee', n >= 9 ? '#f6ecd0' : P.pink);
+      const sun = n >= 9 ? 1 : .55 + n * .05; c.save(); c.globalAlpha = sun; blob(c, 540, 860 - fr * 60, 130, 130, P.mustard); c.restore();
+      if (n <= 6) snow(c, t, .25 * (1 - fr), 40, 160, .8, .7);
     }
-    // frost creeping in from the corners
-    c.strokeStyle = `rgba(255,255,255,${.8 * fr})`; c.lineWidth = 4;
-    for (const [ox, oy, sx, sy] of [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]]) {
-      c.save(); c.translate(ox, oy); c.scale(sx, sy);
-      for (let i = 0; i < 6; i++) { const L = fr * (180 + i * 40); c.beginPath(); c.moveTo(0, i * 50); c.lineTo(L, i * 50 + L * .6); c.moveTo(L * .5, i * 50 + L * .3); c.lineTo(L * .5 + 40 * fr, i * 50 + L * .3 - 30 * fr); c.stroke(); }
-      c.restore();
+    c.save(); cam(c, 1 + t * .04, W / 2, 900);
+    HERO[n](c, t, fr);
+    if (cold) { // frost creeping in from the corners
+      c.strokeStyle = `rgba(255,255,255,${.8 * fr})`; c.lineWidth = 4;
+      for (const [ox, oy, sx, sy] of [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]]) {
+        c.save(); c.translate(ox, oy); c.scale(sx, sy);
+        for (let i = 0; i < 6; i++) { const L = fr * (180 + i * 40); c.beginPath(); c.moveTo(0, i * 50); c.lineTo(L, i * 50 + L * .6); c.moveTo(L * .5, i * 50 + L * .3); c.lineTo(L * .5 + 40 * fr, i * 50 + L * .3 - 30 * fr); c.stroke(); }
+        c.restore();
+      }
     }
     c.restore();
     card(c, t, 1.5, 160, 500);
@@ -246,6 +227,112 @@
     say(c, t, 2.5, `“${d.on ? d.saying : 'Traditional milk vodka will freeze'}.”`, 540, `italic 700 44px ${SERIF}`, P.ink, 800, 54);
     if (d.weather) say(c, t, 3.0, `Ulaanbaatar now: ${d.weather.temp < 0 ? '−' : ''}${Math.abs(d.weather.temp)}°C`, 1640, `700 44px ${TEXT}`, P.ink);
   }
+
+  // ---------- Scene 4 heroes, one per nine ----------
+  const ground = (c, col = P.paper) => path(c, 'M0 1180Q540 1120 1080 1180V1920H0Z', col);
+  const stool = (c) => { path(c, 'M300 1180h480v40h-480Z', P.wood, P.ink, 4); path(c, 'M340 1220l-30 260M740 1220l30 260', null, P.ink, 12); };
+  function vodka(c, t, fr, times) { // 1 and 2: a bottle and a bowl of milk vodka freezing from the bottom
+    ground(c); stool(c);
+    const bx = 450, by = 1180, shape = `M${bx - 70} ${by}V${by - 360}Q${bx - 70} ${by - 430} ${bx - 26} ${by - 470}V${by - 560}h52V${by - 470}Q${bx + 70} ${by - 430} ${bx + 70} ${by - 360}V${by}Z`;
+    c.save(); const bottle = new Path2D(shape); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill(bottle); c.clip(bottle);
+    c.fillStyle = `rgba(250,248,240,${.75 + fr * .25})`; c.fillRect(bx - 80, by - 330, 160, 340);
+    c.fillStyle = `rgba(200,225,245,${fr * .8})`; c.fillRect(bx - 80, by - fr * 600, 160, fr * 600);
+    c.strokeStyle = `rgba(255,255,255,${fr})`; c.lineWidth = 3;
+    for (let i = 0; i < 10; i++) { const y0 = by - i * 52; if (y0 < by - fr * 600) break; c.beginPath(); c.moveTo(bx - 70, y0); c.lineTo(bx - 20 + (i % 3) * 15, y0 - 40); c.lineTo(bx + 10, y0 - 10); c.moveTo(bx + 70, y0 - 20); c.lineTo(bx + 20, y0 - 50); c.stroke(); }
+    c.restore();
+    c.strokeStyle = P.ink; c.lineWidth = 5; c.stroke(new Path2D(shape));
+    path(c, `M${bx - 30} ${by - 560}h60v-40h-60Z`, P.red, P.ink, 4);
+    path(c, `M${bx - 60} ${by - 250}h120v110h-120Z`, P.cream, P.ink, 3);
+    if (times) { c.fillStyle = P.blue; c.font = `900 48px ${SERIF}`; c.textAlign = 'center'; c.fillText(times, bx, by - 178); }
+    else path(c, `M${bx - 40} ${by - 210}l40-20 40 20-40 20Z`, null, P.blue, 4);
+    blob(c, bx, by - 600, 34, 10, P.snow); blob(c, bx - 60, by - 360, 14, 8, P.snow);
+    path(c, 'M600 1100q80 100 160 0z', P.paper, P.ink, 4);
+    blob(c, 680, 1100, 80, 16, fr > .6 ? '#d6e8f6' : '#f7f3e8'); c.strokeStyle = P.ink; c.lineWidth = 3; c.beginPath(); c.ellipse(680, 1100, 80, 16, 0, 0, 7); c.stroke();
+    if (fr > .6) { c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke(new Path2D('M630 1100l30-8 20 10 30-12M650 1108l20-14')); }
+    path(c, 'M600 1100q80 100 160 0', null, P.blue, 4);
+  }
+  function cow(c, t, fr, big) { // 3 and 4: a cow's face, its horns icing over from the tips
+    ground(c);
+    const s = big ? .95 : .85; c.save(); c.translate(540, 1240); c.scale(s, s);
+    path(c, 'M-110 190C-170 250 -200 400 -210 700H210C200 400 170 250 110 190Z', big ? P.dark : P.brown, P.ink, 4); // neck and shoulders c.rotate(Math.sin(t * 1.3) * .015);
+    const hl = big ? 1.35 : 1; // older cow, longer horns
+    const horn = (k) => `M${k * 70} -120C${k * 140} -140 ${k * 200 * hl} -170 ${k * 215 * hl} ${-250 - 40 * hl}C${k * 175 * hl} -190 ${k * 120} -165 ${k * 70} -150Z`;
+    for (const k of [-1, 1]) {
+      path(c, horn(k), '#efe3c8', P.ink, 4);
+      c.save(); c.clip(new Path2D(horn(k))); c.fillStyle = `rgba(214,234,248,${.95})`;
+      const tipX = k * 215 * hl, tipY = -250 - 40 * hl; c.beginPath(); c.arc(tipX, tipY, 40 + fr * 220, 0, 7); c.fill(); c.restore();
+      for (let i = 0; i < (big ? 5 : 3); i++) { const L = fr * (26 + i * 8); const x = k * (90 + i * 26 * hl), y = -146 - i * 12; path(c, `M${x - 6} ${y}L${x} ${y + L}L${x + 6} ${y}Z`, '#e4f2fb', '#9fc2dc', 1.5); }
+    }
+    path(c, 'M-150 -110C-200 -120 -220 -80 -170 -60L-110 -70Z', P.brown, P.ink, 4); path(c, 'M150 -110C200 -120 220 -80 170 -60L110 -70Z', P.brown, P.ink, 4); // ears
+    path(c, 'M-120 -150C-130 -40 -100 120 -80 190C-40 240 40 240 80 190C100 120 130 -40 120 -150C60 -175 -60 -175 -120 -150Z', big ? P.dark : P.brown, P.ink, 4);
+    path(c, 'M-40 -150C-30 -60 -20 40 0 60C20 40 30 -60 40 -150C10 -160 -10 -160 -40 -150Z', '#f3e2cf'); // white blaze
+    path(c, 'M-90 150C-90 110 90 110 90 150C90 220 -90 220 -90 150Z', '#e7b7a6', P.ink, 4); // muzzle
+    blob(c, -40, 160, 12, 9, P.ink); blob(c, 40, 160, 12, 9, P.ink);
+    blob(c, -70, -40, 14, 12, P.ink); blob(c, 70, -40, 14, 12, P.ink); blob(c, -74, -44, 4, 4, '#fff'); blob(c, 66, -44, 4, 4, '#fff');
+    path(c, 'M-70 -150q35 -20 70 0q35 -20 70 0', null, P.dark, 10); // forelock
+    [[-60, -160, 40, 12], [40, -165, 46, 12], [-110, -100, 16, 10], [110, -100, 16, 10]].forEach(([a, b, rx, ry]) => blob(c, a, b, rx, ry * (.5 + fr), P.snow));
+    path(c, 'M-60 200q60 30 120 0v40q-60 30-120 0z', P.red, P.ink, 3); // a knitted scarf
+    breath(c, 0, 210, t, 1.4, -1); breath(c, 20, 210, t + .5, 1.4, 1);
+    c.restore();
+  }
+  function rice(c, t, fr) { // 5: raw rice on a plate stops freezing
+    ground(c); c.save(); c.translate(540, 1180); c.scale(1.5, 1.5); c.translate(-540, -1180); stool(c);
+    path(c, 'M330 1150Q540 1240 750 1150Q540 1100 330 1150Z', P.paper, P.ink, 4);
+    path(c, 'M370 1150Q540 1200 710 1150Q540 1120 370 1150Z', null, P.blue, 4);
+    let s2 = 9; const r = () => (s2 = (s2 * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 160; i++) { const a = r() * 6.28, rad = Math.sqrt(r()); const x = 540 + Math.cos(a) * 150 * rad, y = 1140 + Math.sin(a) * 26 * rad - r() * 40 * (1 - rad);
+      c.save(); c.translate(x, y); c.rotate(r() * 3); blob(c, 0, 0, 7, 3.2, '#fffdf6'); c.strokeStyle = 'rgba(42,33,28,.35)'; c.lineWidth = 1; c.stroke(); c.restore(); }
+    c.globalAlpha = 1 - fr; blob(c, 540, 1130, 175, 52, 'rgba(214,234,248,.85)'); // frost melting off
+    c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(new Path2D('M420 1120l40 10 30-14 40 18 40-16 40 12 40-10')); c.globalAlpha = 1;
+    for (let i = 0; i < 4; i++) { const q = (t * .8 + i / 4) % 1; c.globalAlpha = fr * (1 - q); blob(c, 360 + i * 120, 1170 + q * 120, 6, 10, '#8fc3e6'); } // drips
+    c.globalAlpha = 1;
+    path(c, 'M440 1010l-30 -60M540 990v-70M640 1010l30 -60', null, `rgba(224,178,74,${fr})`, 6); // warmth rising
+    c.restore();
+  }
+  function road(c, t, fr) { // 6: roads come out from under the snow
+    ground(c, '#f3f1ea');
+    path(c, 'M470 1150L610 1150L900 1920H180Z', '#7d6a5a');
+    c.strokeStyle = '#f0d36b'; c.lineWidth = 10; c.setLineDash([60, 50]); c.lineDashOffset = -t * 120; c.beginPath(); c.moveTo(540, 1150); c.lineTo(540, 1920); c.stroke(); c.setLineDash([]);
+    // snow sliding off the road from the near end towards the horizon
+    const edge = 1920 - fr * 720;
+    c.fillStyle = P.snow; c.beginPath(); c.moveTo(470, 1150); c.lineTo(610, 1150); c.lineTo(610 + (900 - 610) * (edge - 1150) / 770, edge); c.lineTo(470 - (470 - 180) * (edge - 1150) / 770, edge); c.fill();
+    for (let i = 0; i < 9; i++) { const y = 1180 + i * 85; blob(c, 470 - (470 - 180) * (y - 1150) / 770 - 30, y, 60 + i * 6, 18 + i * 2, P.snow); blob(c, 610 + (900 - 610) * (y - 1150) / 770 + 30, y, 60 + i * 6, 18 + i * 2, P.snow); }
+    for (const k of [-1, 1]) for (let i = 0; i < 4; i++) { const y = 1160 + i * 190, x = 540 + k * (110 + i * 120); path(c, `M${x} ${y}v-${120 + i * 40}`, null, P.ink, 6 + i * 2); blob(c, x, y - 120 - i * 40, 8 + i * 2, 5 + i, P.snow); }
+    ger(c, 540, 1150, .5); // a ger far down the road
+  }
+  function hills(c, t, fr) { // 7: hilltop snow melts
+    const hill = (x, w, h, col) => { path(c, `M${x - w} 1220Q${x} ${1220 - h * 2} ${x + w} 1220Z`, col, P.ink, 4);
+      const k = 1 - fr * .75; c.save(); c.clip(new Path2D(`M${x - w} 1220Q${x} ${1220 - h * 2} ${x + w} 1220Z`));
+      path(c, `M${x - w} ${1220 - h * (1 - k * .9)}Q${x - w * .3} ${1220 - h * (1 - k * .9) - 30} ${x} ${1220 - h * (1 - k * .9) + 10}Q${x + w * .3} ${1220 - h * (1 - k * .9) - 30} ${x + w} ${1220 - h * (1 - k * .9)}V0H${x - w}Z`, P.snow); c.restore();
+      c.strokeStyle = P.ink; c.lineWidth = 4; c.stroke(new Path2D(`M${x - w} 1220Q${x} ${1220 - h * 2} ${x + w} 1220`)); };
+    hill(250, 330, 260, '#8fae7a'); hill(830, 330, 260, '#8fae7a'); hill(540, 380, 380, '#7a9d6a');
+    path(c, 'M0 1220H1080V1920H0Z', '#a9c48f');
+    for (let i = 0; i < 6; i++) { const q = (t * .6 + i / 6) % 1; c.globalAlpha = fr * (1 - q) * .8; path(c, `M${300 + i * 90} ${1100 + q * 140}q10 20 0 40`, null, '#6fb0dc', 6); }
+    c.globalAlpha = 1;
+    ger(c, 540, 1330, 1.1); sheep(c, 300, 1360, .7, t, 1); sheep(c, 790, 1360, .7, t, 2, null, -1);
+  }
+  function mud(c, t, fr) { // 8: footsteps squelch in the mud
+    path(c, 'M0 1180Q540 1120 1080 1180V1920H0Z', '#7a5a3e');
+    for (let i = 0; i < 7; i++) blob(c, 160 + i * 130, 1400 + (i % 2) * 180, 70, 20, '#5e4330');
+    for (let i = 0; i < 5; i++) { const shown = clamp(fr * 5 - i); if (shown <= 0) continue; c.globalAlpha = shown;
+      const x = 400 + (i % 2) * 220, y = 1820 - i * 150; path(c, `M${x - 40} ${y}q40 -90 80 0q-40 30 -80 0Z`, '#4b3424'); c.globalAlpha = 1; }
+    const step = (t * 1.4) % 1, up = Math.sin(step * Math.PI); // a boot stomping
+    const bx = 540, by = 1350 - up * 220;
+    path(c, `M${bx - 60} ${by - 300}h110v220h60q40 0 40 50v30h-210Z`, P.red, P.ink, 5);
+    path(c, `M${bx - 60} ${by}h210v-24h-210Z`, P.ink);
+    if (up < .2) for (let k = 0; k < 8; k++) { const a = Math.PI + k * Math.PI / 7; blob(c, bx + 45 + Math.cos(a) * (60 + (.2 - up) * 600), 1360 + Math.sin(a) * (40 + (.2 - up) * 300), 10, 8, '#5e4330'); }
+  }
+  function spring(c, t, fr) { // 9: spring warmth arrives
+    path(c, 'M0 1180Q540 1120 1080 1180V1920H0Z', '#9cc77f');
+    c.save(); c.translate(540, 860 - fr * 60); c.rotate(t * .3); c.strokeStyle = P.mustard; c.lineWidth = 10;
+    for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(180, 0); c.lineTo(250, 0); c.stroke(); } c.restore();
+    for (let i = 0; i < 40; i++) { const x = 20 + i * 26, h = fr * (40 + (i * 37) % 60); path(c, `M${x} 1240q${i % 2 ? 8 : -8} -${h / 2} 0 -${h}`, null, '#4f8a3a', 6); }
+    for (let i = 0; i < 8; i++) { const g = clamp(fr * 2 - .6 - i * .08); if (g <= 0) continue; const x = 120 + i * 120, y = 1260 + (i % 3) * 60;
+      path(c, `M${x} ${y}v-${50 * g}`, null, '#4f8a3a', 5); blob(c, x, y - 50 * g, 16 * g, 16 * g, [P.mustard, P.rose, '#fff'][i % 3]); blob(c, x, y - 50 * g, 6 * g, 6 * g, P.orange); }
+    ger(c, 540, 1200, 1.5); sheep(c, 280, 1300, .9, t * .1, 0); sheep(c, 820, 1300, .9, t * .1, 2, null, -1);
+    for (let k = 0; k < 2; k++) { const x = (t * 160 + k * 500) % 1300 - 100, y = 900 + k * 90 + Math.sin(t * 8 + k) * 10; path(c, `M${x - 22} ${y}q11 -14 22 0q11 -14 22 0`, null, P.ink, 4); } // birds
+  }
+  const HERO = { 1: (c, t, f) => vodka(c, t, f), 2: (c, t, f) => vodka(c, t, f, '×4'), 3: (c, t, f) => cow(c, t, f, false), 4: (c, t, f) => cow(c, t, f, true), 5: rice, 6: road, 7: hills, 8: mud, 9: spring };
 
   // ---------- Scene 5: explore ----------
   function s5(c, t) {
@@ -278,7 +365,8 @@
   }
 
   // ---------- Sound ----------
-  function soundtrack(ac, out) {
+  function soundtrack(ac, out, d) {
+    const n = d && d.on ? d.nine : 1, cold = n <= 4;
     const t0 = ac.currentTime + 0.05, sr = ac.sampleRate;
     const noise = (sec, brown = true) => { const n = Math.ceil(sr * sec), b = ac.createBuffer(1, n, sr), ch = b.getChannelData(0); let l = 0;
       for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; if (brown) { l = (l + .02 * w) / 1.02; ch[i] = l * 3.5; } else ch[i] = w; } return b; };
@@ -287,7 +375,7 @@
     { const s = ac.createBufferSource(); s.buffer = noise(SECONDS); const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .7;
       f.frequency.setValueAtTime(420, t0); f.frequency.linearRampToValueAtTime(600, t0 + 3); f.frequency.linearRampToValueAtTime(500, t0 + 7);
       f.frequency.linearRampToValueAtTime(220, t0 + 8.2); f.frequency.linearRampToValueAtTime(240, t0 + 10.6); f.frequency.linearRampToValueAtTime(900, t0 + 11.4); f.frequency.linearRampToValueAtTime(450, t0 + 15);
-      const g = ac.createGain(); env(g, [[.4, .45], [3.4, .5], [7, .55], [8, .15], [10.6, .15], [11.2, 1.1], [14.6, .9], [15.4, .2], [SECONDS, 0]]);
+      const g = ac.createGain(); env(g, [[.4, .45], [3.4, .5], [7, .55], [8, .15], [10.6, .15], [11.2, cold ? 1.1 : .22], [14.6, cold ? .9 : .2], [15.4, .2], [SECONDS, 0]]);
       s.connect(f).connect(g).connect(out); s.start(t0); }
     // horse snort (scene 1)
     { const s = ac.createBufferSource(); s.buffer = noise(.6, false); const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 1.2;
@@ -305,10 +393,18 @@
       for (let i = 0; i < n; i++) ch[i] = Math.random() < .0009 ? (Math.random() * 2 - 1) : ch[i - 1] * .6 || 0;
       s.buffer = b; const g = ac.createGain(); env(g, [[8.1, 0], [8.4, .7], [10.2, .7], [10.8, 0]]); s.connect(g).connect(out); s.start(t0 + 7.2);
       const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = 110; const og = ac.createGain(); env(og, [[8.1, 0], [8.6, .06], [10.4, .06], [10.9, 0]]); o.connect(og).connect(out); o.start(t0 + 7.2); o.stop(t0 + 11); }
-    // ice crackling as the vodka freezes (scene 4)
-    { const s = ac.createBufferSource(); const n = Math.ceil(sr * 2.4), b = ac.createBuffer(1, n, sr), ch = b.getChannelData(0);
-      for (let i = 0; i < n; i++) ch[i] = Math.random() < .002 * (i / n + .2) ? (Math.random() * 2 - 1) : ch[i - 1] * .3 || 0;
+    // scene 4: ice crackling for the cold nines; drips, squelches or birds for the warm ones
+    if (cold) { const s = ac.createBufferSource(); const len = Math.ceil(sr * 2.4), b = ac.createBuffer(1, len, sr), ch = b.getChannelData(0);
+      for (let i = 0; i < len; i++) ch[i] = Math.random() < .002 * (i / len + .2) ? (Math.random() * 2 - 1) : ch[i - 1] * .3 || 0;
       s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2500; const g = ac.createGain(); g.gain.value = .8; s.connect(f).connect(g).connect(out); s.start(t0 + 11.1); }
+    const blip = (at, f0, f1, len, v, type = 'sine') => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type;
+      o.frequency.setValueAtTime(f0, t0 + at); o.frequency.exponentialRampToValueAtTime(f1, t0 + at + len);
+      g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(v, t0 + at + .005); g.gain.exponentialRampToValueAtTime(.0001, t0 + at + len); o.connect(g).connect(out); o.start(t0 + at); o.stop(t0 + at + len + .02); };
+    if (n >= 5 && n <= 7) for (let i = 0; i < 9; i++) blip(11.2 + i * .38 + (i % 3) * .07, 1400 + (i % 4) * 220, 500, .12, .12); // water drips
+    if (n === 8) for (let i = 0; i < 6; i++) { const at = 11 + i / 1.4 + .3; const s = ac.createBufferSource(); s.buffer = noise(.25); const f = ac.createBiquadFilter(); f.type = 'lowpass';
+      f.frequency.setValueAtTime(900, t0 + at); f.frequency.exponentialRampToValueAtTime(150, t0 + at + .22); const g = ac.createGain(); g.gain.setValueAtTime(.9, t0 + at); g.gain.exponentialRampToValueAtTime(.001, t0 + at + .25);
+      s.connect(f).connect(g).connect(out); s.start(t0 + at); } // squelch with each step
+    if (n === 9) for (let i = 0; i < 8; i++) { const at = 11.1 + i * .45 + (i % 2) * .12; blip(at, 2600 + (i % 3) * 400, 3800, .09, .07); blip(at + .12, 3400, 2400, .1, .06); } // birdsong
     // chimes: a soft one for each scene's text, bells at the end
     const bell = (at, f, v = .22, dur = 2.2) => [1, 2.76, 5.4].forEach((m, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m;
       g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(v / (i + 1), t0 + at + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + at + dur / (i + 1)); o.connect(g).connect(out); o.start(t0 + at); o.stop(t0 + at + dur); });
