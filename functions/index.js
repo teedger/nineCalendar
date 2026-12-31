@@ -2,7 +2,7 @@
 // Visitors in Japan, or whose first browser language is Japanese, are sent to /ja/.
 // The language links (/?lang=en, /?lang=ja) save the choice in a cookie for a year,
 // and the saved choice always wins over the automatic guess.
-import { ubToday } from '../shared/nine.js';
+import { ubToday, countFor } from '../shared/nine.js';
 
 const COOKIE = 'nc_lang';
 
@@ -36,7 +36,15 @@ export async function onRequest({ request, next }) {
   // Point the link preview at today's picture (current nine + Ulaanbaatar weather).
   const img = `${url.origin}/og/${ubToday()}.png`;
   const swap = { element(el) { el.setAttribute('content', img); } };
+  // Short link text: which nine and how many days are left, nothing more.
+  const c = countFor(ubToday());
+  const NAMES = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
+  const ogTitle = c.on ? `${NAMES[c.nine]} Nine · Day ${c.day} of 81` : `${c.until} days to the First Nine`;
+  const ogDesc = c.on ? `${c.daysLeft} days of Mongolian winter left` : 'The Mongolian winter count';
+  const set = (v) => ({ element(el) { el.setAttribute('content', v); } });
   const rewritten = new HTMLRewriter()
+    .on('meta[property="og:title"]', set(ogTitle))
+    .on('meta[property="og:description"]', set(ogDesc))
     .on('meta[property="og:image"]', swap)
     .on('meta[name="twitter:image"]', swap)
     .transform(res);

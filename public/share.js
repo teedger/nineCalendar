@@ -12,7 +12,7 @@
     : fetch('/api/today' + (q ? `?date=${encodeURIComponent(q)}` : '')).then(r => r.json()).then(j => (data = j));
   const linkFor = d => `https://9calendar.date/?s=${d.date}`;
   const textFor = d => d.on
-    ? `Day ${d.day} of 81 of the Mongolian winter count · ${d.label}: ${d.title}. “${d.saying}.”`
+    ? `${d.label}, day ${d.day} of 81 · ${d.daysLeft} days of winter left`
     : `${d.until} days until the Mongolian winter count begins.`;
   const temp = w => w ? `${w.temp < 0 ? '−' : ''}${Math.abs(w.temp)}°C` : '';
 

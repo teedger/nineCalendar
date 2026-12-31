@@ -32,17 +32,17 @@ export async function onRequestGet({ request, env, params, waitUntil }) {
 
   let kicker, big, title, saying, foot;
   if (c.on) {
-    kicker = `DAY ${c.day} OF 81 · ${T[c.nine][0].toUpperCase()}`;
+    kicker = `DAY ${c.day} OF 81`;
     big = String(c.nine);
     title = T[c.nine][1];
     saying = `“${T[c.nine][2]}.”`;
-    foot = `${fmt(c.from)} – ${fmt(c.to)} · ${c.daysLeft} days of winter left`;
+    foot = `${c.daysLeft} days of winter left`;
   } else {
     kicker = 'THE COUNT HAS NOT BEGUN';
     big = String(c.until);
     title = `${c.until} days to the First Nine`;
     saying = '“Traditional milk vodka will freeze.”';
-    foot = `The count starts on ${fmt(c.start)}, the winter solstice`;
+    foot = `Starts ${fmt(c.start)}`;
   }
   const temp = w ? `${w.temp < 0 ? '−' : ''}${Math.abs(w.temp)}` : '';
 
@@ -58,8 +58,7 @@ export async function onRequestGet({ request, env, params, waitUntil }) {
       <div style="display:flex;font-family:'Playfair';font-weight:900;font-size:170px;line-height:1;color:#2d5f93">${esc(big)}</div>
       <div style="display:flex;margin-left:24px;margin-bottom:22px;font-family:'Playfair';font-weight:900;font-size:62px;line-height:1.05;width:500px">${esc(title)}</div>
     </div>
-    <div style="display:flex;margin-top:18px;font-family:'Playfair';font-style:italic;font-weight:700;font-size:34px;width:640px">${esc(saying)}</div>
-    <div style="display:flex;margin-top:18px;font-size:24px;color:#3b362e">${esc(foot)}</div>
+    <div style="display:flex;margin-top:22px;font-size:30px;color:#3b362e">${esc(foot)}</div>
   </div>
   ${w ? `<div style="display:flex;align-items:center;position:absolute;right:52px;top:54px;background:#fbf9f4;border:3px solid #1b1813;border-radius:28px;padding:14px 26px 14px 16px">
     <img src="${weatherIcon(w.kind)}" width="96" height="102"/>
