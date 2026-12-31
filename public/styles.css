@@ -201,3 +201,4 @@ svg{color:var(--ink)}
 .story-row{display:flex;gap:8px;margin-top:10px}.story-row .btn{flex:1;color:#1b1813;border-color:#1b1813;text-align:center;border-radius:999px}
 #story-go{background:#2d5f93;color:#fbf9f4!important}
 .story-alt{all:unset;cursor:pointer;display:block;margin:10px auto 0;font:13px "Old Standard TT",serif;text-decoration:underline;color:#1b1813}
+@media(max-width:600px){.share{margin-bottom:1px}}
