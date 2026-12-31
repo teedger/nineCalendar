@@ -22,6 +22,11 @@
     const d = await load().catch(() => null);
     const url = d ? linkFor(d) : 'https://9calendar.date/';
     const text = d ? textFor(d) : 'The Nine Calendar';
+    const vid = ready;
+    if (vid && navigator.canShare && navigator.canShare({ files: [vid] })) {
+      try { await navigator.share({ files: [vid], title: 'The Nine Calendar', text: `${text} ${url}` }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
     if (navigator.share) {
       try { await navigator.share({ title: 'The Nine Calendar', text, url }); return; }
       catch (e) { if (e.name === 'AbortError') return; }
@@ -162,15 +167,33 @@
   const go = document.getElementById('story-go'), msg = document.getElementById('story-msg');
   let raf = 0, file = null;
 
+  const FONTS = ['900 80px "Playfair Display"', 'italic 700 40px "Playfair Display"', '400 30px "Old Standard TT"', '700 30px "Old Standard TT"', 'italic 400 30px "Old Standard TT"'];
+  // Records the snow video on a hidden canvas, so Share can send it the moment it's tapped.
+  function recordVideo(d) {
+    const type = pickType();
+    const c2 = document.createElement('canvas'); c2.width = W; c2.height = H;
+    if (!type || !c2.captureStream) return Promise.resolve(null);
+    return Promise.all(FONTS.map(f => document.fonts.load(f).catch(() => 0))).then(() => new Promise(res => {
+      const x2 = c2.getContext('2d'); const t0 = performance.now();
+      frame(x2, d, 0);
+      const tick = setInterval(() => frame(x2, d, (performance.now() - t0) / 1000 % SECONDS), 1000 / FPS);
+      const rec = new MediaRecorder(c2.captureStream(FPS), { mimeType: type, videoBitsPerSecond: 6e6 });
+      const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
+      rec.onstop = () => { clearInterval(tick); const ext = type.includes('mp4') ? 'mp4' : 'webm';
+        res(new File(parts, `nine-calendar-${d.date}.${ext}`, { type: type.split(';')[0] })); };
+      rec.start(); setTimeout(() => rec.state === 'recording' && rec.stop(), SECONDS * 1000 + 150);
+    })).catch(() => null);
+  }
   const pickType = () => ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
 
   async function openStory() {
     const d = await load();
-    await Promise.all(['900 80px "Playfair Display"', 'italic 700 40px "Playfair Display"', '400 30px "Old Standard TT"', '700 30px "Old Standard TT"', 'italic 400 30px "Old Standard TT"'].map(f => document.fonts.load(f).catch(() => 0)));
+    await Promise.all(FONTS.map(f => document.fonts.load(f).catch(() => 0)));
     dlg.showModal(); file = null; go.disabled = true; go.textContent = 'Preparing video…';
     const t0 = performance.now();
     const loop = () => { frame(ctx, d, (performance.now() - t0) / 1000 % SECONDS); raf = requestAnimationFrame(loop); };
     cancelAnimationFrame(raf); loop();
+    if (ready) { file = ready; go.disabled = false; go.textContent = canFiles ? 'Share to story' : 'Download video'; msg.textContent = ''; return; }
     const type = pickType();
     if (!type || !cv.captureStream) { go.textContent = 'Save picture'; go.disabled = false; msg.textContent = 'This browser can’t record video, so you can save a still picture.'; return; }
     const rec = new MediaRecorder(cv.captureStream(FPS), { mimeType: type, videoBitsPerSecond: 6e6 });
@@ -199,4 +222,9 @@
   document.getElementById('story-x').addEventListener('click', () => dlg.close());
   dlg.addEventListener('close', () => cancelAnimationFrame(raf));
   document.getElementById('sh-story').addEventListener('click', openStory);
+
+  // Phones that can share files: make the video in the background after the page settles.
+  let ready = null;
+  const canFiles = navigator.canShare && (() => { try { return navigator.canShare({ files: [new File([''], 'a.mp4', { type: 'video/mp4' })] }); } catch { return false; } })();
+  if (canFiles) setTimeout(() => load().then(recordVideo).then(f => { ready = f; }).catch(() => 0), 1500);
 })();

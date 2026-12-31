@@ -24,7 +24,7 @@ export async function onRequestGet({ request, env, params, waitUntil }) {
   const m = String(params.date).match(/^(\d{4}-\d\d-\d\d)\.png$/);
   if (!m) return new Response('Not found', { status: 404 });
   const cache = caches.default;
-  const hit = await cache.match(request);
+  const hit = await cache.match(request).catch(() => null);
   if (hit) return hit;
 
   const c = countFor(m[1]);
@@ -72,6 +72,6 @@ export async function onRequestGet({ request, env, params, waitUntil }) {
 
   const res = new ImageResponse(html, { width: 1200, height: 630, fonts: F });
   const out = new Response(res.body, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=1800' } });
-  waitUntil(cache.put(request, out.clone()));
+  waitUntil(cache.put(request, out.clone()).catch(() => 0));
   return out;
 }

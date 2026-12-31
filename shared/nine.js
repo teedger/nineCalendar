@@ -35,8 +35,8 @@ const words = { clear: 'Clear sky', partly: 'Partly cloudy', cloud: 'Cloudy', fo
 export async function ubWeather(env, ctx) {
   const cache = caches.default;
   const key = new Request('https://9calendar.date/__weather-ub-v1');
-  const hit = await cache.match(key);
-  if (hit) return hit.json();
+  const hit = await cache.match(key).catch(() => null);
+  if (hit) return hit.json().catch(() => null);
   let w = null;
   try {
     if (env.OPENWEATHER_KEY) {
@@ -59,7 +59,7 @@ export async function ubWeather(env, ctx) {
   } catch (e) { /* weather is a bonus: the card works without it */ }
   if (w) {
     const res = new Response(JSON.stringify(w), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=1200' } });
-    const p = cache.put(key, res);
+    const p = cache.put(key, res).catch(() => 0);
     if (ctx?.waitUntil) ctx.waitUntil(p); else await p;
   }
   return w;
