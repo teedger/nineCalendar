@@ -1,5 +1,6 @@
 // Nine Calendar: "Share" and "Post to story" under the Today box.
-// Both buttons make a 10-second 9:16 video ad with sound, in the browser:
+// Both buttons make a 9:16 video ad with sound in the browser (scenes in share-video.js).
+// The older 10-second card below is kept as a fallback:
 //   0-2.4 s  a snowstorm (wind)            2-4 s  the ger, horses and sheep come out of the snow
 //   3.6-7 s  which nine it is, its drawing and its saying (a chime)
 //   7-8.6 s  what a nine is                8.6-10 s  "Explore at 9calendar.date"
@@ -43,7 +44,9 @@
   }
 
   // ---------- The video ----------
-  const W = 1080, H = 1920, FPS = 30, SECONDS = 10;
+  const W = 1080, H = 1920, FPS = 30;
+  const V = window.NineVideo; // the 5-scene ad (share-video.js); the simpler card below is the fallback
+  const SECONDS = V ? V.SECONDS : 10;
   const C = { ink: '#1b1813', blue: '#2d5f93', brown: '#6a4628', paper: '#fbf9f4', soft: '#5b544a' };
   const GER = [
     ['M36 122Q33 145 38 166Q130 174 222 166Q227 145 224 122Z', 'paper'],
@@ -265,7 +268,7 @@
     if (id !== run) return;
     const t0 = performance.now();
     cancelAnimationFrame(raf);
-    const loop = () => { const t = (performance.now() - t0) / 1000; frame(ctx, d, art, Math.min(t, SECONDS)); if (t < SECONDS + 0.5 || !rec) raf = requestAnimationFrame(loop); };
+    const loop = () => { const t = (performance.now() - t0) / 1000; (V ? V.frame : frame)(ctx, d, art, Math.min(t, SECONDS)); if (t < SECONDS + 0.5 || !rec) raf = requestAnimationFrame(loop); };
     const type = pickType();
     let rec = null;
     if (!type || !cv.captureStream) {
@@ -273,7 +276,7 @@
       msg.textContent = 'This browser can’t record video, so you can save a still picture.'; return;
     }
     const stream = cv.captureStream(FPS);
-    if (ac) { const dest = ac.createMediaStreamDestination(); soundtrack(ac, dest); soundtrack(ac, ac.destination); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }
+    if (ac) { const dest = ac.createMediaStreamDestination(); const st = V ? V.soundtrack : soundtrack; st(ac, dest); st(ac, ac.destination); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }
     rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6e6 });
     const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
     rec.onstop = () => {
