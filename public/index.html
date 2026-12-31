@@ -128,13 +128,11 @@
 </div>
 
 <script src="app.js"></script>
-<script src="share-video.js" defer></script>
 <script src="share.js" defer></script>
 <dialog class="story" id="story" aria-label="Story card">
-  <canvas id="story-cv" width="1080" height="1920"></canvas>
+  <video id="story-img" width="432" height="768" autoplay muted loop playsinline aria-label="Story video of today's nine"></video>
   <p class="story-msg" id="story-msg"></p>
-  <div class="story-row"><button class="btn" id="story-go" type="button" disabled>Making the video…</button><button class="btn" id="story-x" type="button">Close</button></div>
-  <button class="story-alt" id="story-link" type="button" hidden>Just send the link</button>
+  <div class="story-row"><button class="btn" id="story-go" type="button" disabled>Loading…</button><button class="btn" id="story-x" type="button">Close</button></div>
 </dialog>
 </body>
 </html>
