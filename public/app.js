@@ -57,6 +57,8 @@ const D={
  <path class="ln" d="M0 132h200"/>
  <g class="th"><path class="fly" d="M10 40l5 3 5-3"/><path class="fly" style="--w:3s" d="M10 60l4 2 4-2"/><path class="fly" style="--w:6s" d="M10 30l5 3 5-3"/></g>`
 };
+window.NINE_ART=D; // the share video (share.js) draws these too
+
 
 const A={
 1:{dek:"The count opens on the longest night. In the coldest corner of the ger, the household spirit turns to ice.",
