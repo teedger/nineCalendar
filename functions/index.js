@@ -2,6 +2,8 @@
 // Visitors in Japan, or whose first browser language is Japanese, are sent to /ja/.
 // The language links (/?lang=en, /?lang=ja) save the choice in a cookie for a year,
 // and the saved choice always wins over the automatic guess.
+import { ubToday } from '../shared/nine.js';
+
 const COOKIE = 'nc_lang';
 
 export async function onRequest({ request, next }) {
@@ -31,8 +33,16 @@ export async function onRequest({ request, next }) {
     });
   }
   const res = await next();
-  const out = new Response(res.body, res);
+  // Point the link preview at today's picture (current nine + Ulaanbaatar weather).
+  const img = `${url.origin}/og/${ubToday()}.png`;
+  const swap = { element(el) { el.setAttribute('content', img); } };
+  const rewritten = new HTMLRewriter()
+    .on('meta[property="og:image"]', swap)
+    .on('meta[name="twitter:image"]', swap)
+    .transform(res);
+  const out = new Response(rewritten.body, rewritten);
   out.headers.append('Vary', 'Accept-Language, Cookie');
+  out.headers.set('Cache-Control', 'public, max-age=600');
   return out;
 }
 
