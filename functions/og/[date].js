@@ -2,7 +2,7 @@
 // The homepage points its og:image at today's file, so every day gets a fresh link preview.
 import { ImageResponse } from 'workers-og';
 import { countFor, fmt, ubWeather, nines } from '../../shared/nine.js';
-import { weatherIcon, gerScene, snowLayer } from '../../shared/art.js';
+import { weatherIcon, snowLayer } from '../../shared/art.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let fontCache;
@@ -46,28 +46,32 @@ export async function onRequestGet({ request, env, params, waitUntil }) {
   }
   const temp = w ? `${w.temp < 0 ? '−' : ''}${Math.abs(w.temp)}` : '';
 
+  // The nine's scene (pre-rendered by tools/render_share.js) sits in a frame on the right.
+  const artRes = await env.ASSETS.fetch(new Request(`${url.origin}/og/art-${c.on ? c.nine : 1}.png`));
+  const artB = new Uint8Array(await artRes.arrayBuffer()); let bin = '';
+  for (let i = 0; i < artB.length; i += 32768) bin += String.fromCharCode.apply(null, artB.subarray(i, i + 32768));
+  const art = 'data:image/png;base64,' + btoa(bin);
+  const label = c.on ? T[c.nine][0] : 'The count starts soon';
+
   const html = `
-<div style="display:flex;width:1200px;height:630px;position:relative;background:linear-gradient(180deg,#a9c9e6 0%,#d7e6f2 55%,#f4f1ea 100%);font-family:'Old Standard';color:#1b1813">
+<div style="display:flex;width:1200px;height:630px;position:relative;background:linear-gradient(180deg,#f2d4cc 0%,#e9dfe4 55%,#bcd3e4 100%);font-family:'Old Standard';color:#2a211c">
   <img src="${snowLayer(1200, 630)}" width="1200" height="630" style="position:absolute;left:0;top:0"/>
-  <div style="display:flex;position:absolute;left:0;bottom:0;width:1200px;height:70px;background:#fbf9f4;border-top:3px solid #1b1813"></div>
-  <img src="${gerScene()}" width="420" height="225" style="position:absolute;right:36px;bottom:12px"/>
-  <div style="display:flex;flex-direction:column;position:absolute;left:64px;top:46px;width:700px">
-    <div style="display:flex;font-family:'Playfair';font-weight:900;font-size:30px;letter-spacing:1px">The Nine Calendar</div>
-    <div style="display:flex;margin-top:30px;font-weight:700;font-size:24px;letter-spacing:3px;color:#2d5f93">${esc(kicker)}</div>
-    <div style="display:flex;align-items:flex-end;margin-top:6px">
-      <div style="display:flex;font-family:'Playfair';font-weight:900;font-size:170px;line-height:1;color:#2d5f93">${esc(big)}</div>
-      <div style="display:flex;margin-left:24px;margin-bottom:22px;font-family:'Playfair';font-weight:900;font-size:62px;line-height:1.05;width:500px">${esc(title)}</div>
-    </div>
-    <div style="display:flex;margin-top:22px;font-size:30px;color:#3b362e">${esc(foot)}</div>
+  <div style="display:flex;position:absolute;right:40px;top:40px;width:550px;height:550px;border:5px solid #2a211c;border-radius:36px;overflow:hidden;background:#fbf6ec">
+    <img src="${art}" width="550" height="550"/>
   </div>
-  ${w ? `<div style="display:flex;align-items:center;position:absolute;right:52px;top:54px;background:#fbf9f4;border:3px solid #1b1813;border-radius:28px;padding:14px 26px 14px 16px">
-    <img src="${weatherIcon(w.kind)}" width="96" height="102"/>
-    <div style="display:flex;flex-direction:column;margin-left:10px">
-      <div style="display:flex;align-items:flex-start;font-family:'Playfair';font-weight:900;font-size:58px;line-height:1">${esc(temp)}<span style="font-family:'Old Standard';font-weight:700;font-size:30px;margin-left:4px;margin-top:4px">°C</span></div>
-      <div style="display:flex;font-size:20px;margin-top:4px">Ulaanbaatar · ${esc(w.desc)}</div>
-    </div>
-  </div>` : ''}
-  <div style="display:flex;position:absolute;left:64px;bottom:20px;font-weight:700;font-size:26px">9calendar.date</div>
+  <div style="display:flex;flex-direction:column;position:absolute;left:60px;top:48px;width:560px">
+    <div style="display:flex;font-family:'Playfair';font-weight:900;font-size:32px;letter-spacing:1px">The Nine Calendar</div>
+    <div style="display:flex;margin-top:40px;font-weight:700;font-size:24px;letter-spacing:4px;color:#2d5f93">${esc(kicker)}</div>
+    <div style="display:flex;margin-top:10px;font-family:'Playfair';font-weight:900;font-size:66px;line-height:1.02">${esc(c.on ? label : title)}</div>
+    <div style="display:flex;margin-top:8px;font-family:'Playfair';font-style:italic;font-weight:700;font-size:40px;color:#2d5f93">${esc(c.on ? title : '')}</div>
+    <div style="display:flex;margin-top:18px;font-size:28px">${esc(foot)}</div>
+    ${w ? `<div style="display:flex;align-items:center;margin-top:26px;background:#fbf6ec;border:3px solid #2a211c;border-radius:40px;padding:6px 22px 6px 10px;width:360px">
+      <img src="${weatherIcon(w.kind)}" width="64" height="68"/>
+      <div style="display:flex;align-items:flex-start;margin-left:8px;font-family:'Playfair';font-weight:900;font-size:44px;line-height:1">${esc(temp)}<span style="font-family:'Old Standard';font-weight:700;font-size:24px;margin-left:3px">°C</span></div>
+      <div style="display:flex;margin-left:12px;font-size:20px">Ulaanbaatar</div>
+    </div>` : ''}
+  </div>
+  <div style="display:flex;position:absolute;left:60px;bottom:34px;background:#2d5f93;color:#fbf6ec;border-radius:40px;padding:8px 26px;font-family:'Playfair';font-weight:900;font-size:30px">9calendar.date</div>
 </div>`;
 
   const res = new ImageResponse(html, { width: 1200, height: 630, fonts: F });

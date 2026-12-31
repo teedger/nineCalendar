@@ -201,7 +201,7 @@
   }
 
   // ---------- Scene 4: milk vodka freezing in the storm, then today's nine ----------
-  function s4(c, t, d, art) {
+  function s4(c, t, d, art, opt = {}) {
     const n = d.on ? d.nine : 1, cold = n <= 4;
     const fr = ease(seg(t, .4, 2.4)); // how far the nine's change has gone (freezing, thawing...)
     if (cold) { sky(c, '#7b8da2', '#cfd9e3'); snow(c, t, 1, 900, 1100, 1, .55); }
@@ -221,8 +221,9 @@
       }
     }
     c.restore();
+    if (opt.noText) return;
     card(c, t, 1.5, 160, 500);
-    say(c, t, 1.6, d.on ? `TODAY · DAY ${d.day} OF 81` : 'THE COUNT HAS NOT BEGUN', 270, `700 38px ${TEXT}`, P.blue, 860, 60, 6);
+    say(c, t, 1.6, !d.on ? 'THE COUNT HAS NOT BEGUN' : d.day ? `TODAY · DAY ${d.day} OF 81` : 'THE NINE CALENDAR', 270, `700 38px ${TEXT}`, P.blue, 860, 60, 6);
     say(c, t, 1.9, d.on ? `${d.label}: ${d.title}` : `${d.until} days to the First Nine`, 370, `900 62px ${SERIF}`, P.ink, 820, 72);
     say(c, t, 2.5, `“${d.on ? d.saying : 'Traditional milk vodka will freeze'}.”`, 540, `italic 700 44px ${SERIF}`, P.ink, 800, 54);
     if (d.weather) say(c, t, 3.0, `Ulaanbaatar now: ${d.weather.temp < 0 ? '−' : ''}${Math.abs(d.weather.temp)}°C`, 1640, `700 44px ${TEXT}`, P.ink);
@@ -413,5 +414,19 @@
     bell(15.3, 392, .28, 3); bell(15.3, 783.99, .14, 3); bell(15.7, 587.33, .12, 2.5);
   }
 
-  window.NineVideo = { W, H, SECONDS, frame, soundtrack };
+  // Story loop (for the ready-made GIF/MP4 per nine): scene 4 with its text and the website.
+  function story(c, d, t) {
+    s4(c, t, d, null);
+    const a = ease(seg(t, 3.2, 3.8)); if (a <= 0) return;
+    c.save(); c.globalAlpha = a; c.translate(W / 2, 1780);
+    rr(c, -330, -70, 660, 120, 60); c.fillStyle = P.blue; c.fill();
+    c.fillStyle = P.paper; c.font = `900 72px ${SERIF}`; c.textAlign = 'center'; c.fillText('9calendar.date', 0, 14); c.restore();
+  }
+  // Square-ish picture of a nine's scene for the link thumbnail.
+  function thumbArt(c, d, w, h, y0 = 500) {
+    const big = document.createElement('canvas'); big.width = W; big.height = H;
+    const b = big.getContext('2d'); s4(b, 3.6, d, null, { noText: true });
+    const ch = W * h / w; c.drawImage(big, 0, y0, W, ch, 0, 0, w, h);
+  }
+  window.NineVideo = { W, H, SECONDS, frame, soundtrack, story, thumbArt };
 })();
